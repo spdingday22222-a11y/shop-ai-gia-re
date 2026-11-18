@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GO88 - Cổng Game Giải Trí Đỉnh Cao | Tài Xỉu MD5 & Tiến Lên Miền Nam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #ffd700;
+            --gold-dark: #b8860b;
+            --gold-light: #fff3a1;
+            --casino-black: #0a0a0d;
+            --casino-panel: #13131a;
+            --casino-border: #3a2e16;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at 50% 20%, #1c1a27 0%, #09090c 70%, #000000 100%);
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Hiệu ứng chữ vàng kim loại */
+        .gold-text {
+            background: linear-gradient(180deg, #fff6b3 0%, #ffd700 45%, #d49b00 80%, #996b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+        }
+
+        .gold-border {
+            border: 1.5px solid #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Header GO88 giống ảnh mẫu nâng cấp sang trọng */
+        .go88-header-badge {
+            background: linear-gradient(180deg, #4b4b52 0%, #26262b 100%);
+            border: 2.5px solid #ffd700;
+            border-top: none;
+            clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+        }
+
+        /* Thanh danh mục game nối liền bằng đường xanh lá phát sáng */
+        .category-bar-line {
+            position: relative;
+        }
+        .category-bar-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff66, #10b981, #00ff66);
+            box-shadow: 0 0 10px #00ff66;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .cat-pill {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, #3c3c44 0%, #1e1e24 100%);
+            border: 2px solid #f59e0b;
+            clip-path: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .cat-pill:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.15);
+        }
+        .cat-pill.active {
+            background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+            border-color: #ffd700;
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.7);
+        }
+
+        /* Thẻ Game Lobby */
+        .game-card-taixiu {
+            background: linear-gradient(165deg, #ff7b1c 0%, #e04f00 55%, #9a2e00 100%);
+            border: 2.5px solid #ffd700;
+            box-shadow: 0 12px 30px rgba(249, 115, 22, 0.35), inset 0 2px 12px rgba(255, 255, 255, 0.35);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .game-card-taixiu:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(255, 140, 0, 0.55);
+        }
+
+        .game-card-md5 {
+            background: linear-gradient(165deg, #9333ea 0%, #6b21a8 55%, #3b0764 100%);
+            border: 2.5px solid #67e8f9;
+            box-shadow: 0 12px 30px rgba(147, 51, 234, 0.35), inset 0 2px 12px rgba(255, 255, 255, 0.3);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .game-card-md5:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(168, 85, 247, 0.55);
+        }
+
+        .game-card-tlmn {
+            background: linear-gradient(165deg, #059669 0%, #065f46 55%, #022c22 100%);
+            border: 2.5px solid #ffd700;
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3), inset 0 2px 12px rgba(255, 255, 255, 0.25);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .game-card-tlmn:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Hiệu ứng nảy số */
+        @keyframes numberBounce {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.14); color: #fff066; }
+            100% { transform: scale(1); }
+        }
+        .num-bounce {
+            display: inline-block;
+            animation: numberBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Hiệu ứng nhấp nháy cửa thắng */
+        @keyframes winPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
+            50% {
+                transform: scale(1.16);
+                filter: drop-shadow(0 0 28px rgba(255, 230, 0, 1)) brightness(1.35);
+            }
+        }
+        .win-glow-active {
+            animation: winPulse 0.65s infinite ease-in-out;
+        }
+
+        /* Hiệu ứng bay tiền thưởng +99,000 */
+        @keyframes floatWinMoney {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 15px) scale(0.6);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -10px) scale(1.15);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -45px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -70px) scale(0.95);
+            }
+        }
+        .win-money-popup {
+            position: absolute;
+            left: 50%;
+            top: 32%;
+            z-index: 80;
+            pointer-events: none;
+            animation: floatWinMoney 3.2s forwards cubic-bezier(0.16, 1, 0.3, 1);
+            text-shadow: 0 3px 10px rgba(0,0,0,0.95), 0 0 20px rgba(245, 158, 11, 0.9);
+        }
+
+        /* Xúc xắc 3D sắc nét đứng thẳng mặt chính */
+        .dice-face {
+            width: 52px;
+            height: 52px;
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
+            border-radius: 11px;
+            box-shadow:
+                0 6px 12px rgba(0, 0, 0, 0.75),
+                inset 0 2px 3px rgba(255, 255, 255, 0.95),
+                inset 0 -3px 5px rgba(100, 116, 139, 0.5);
+            border: 1.5px solid #94a3b8;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            padding: 6px;
+            position: relative;
+        }
+
+        .pip {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            align-self: center;
+            justify-self: center;
+            box-shadow: inset 0 1.5px 2px rgba(0,0,0,0.6), 0 0.5px 1px rgba(255,255,255,0.8);
+        }
+        .pip-red {
+            background: radial-gradient(circle at 35% 35%, #ff4d4d, #b91c1c);
+        }
+        .pip-black {
+            background: radial-gradient(circle at 35% 35%, #334155, #090d16);
+        }
+        .pip-one {
+            width: 16px;
+            height: 16px;
+        }
+
+        @keyframes diceShake {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            20% { transform: translate(-6px, -8px) rotate(-18deg) scale(1.08); }
+            40% { transform: translate(7px, -5px) rotate(16deg) scale(1.05); }
+            60% { transform: translate(-5px, 6px) rotate(-12deg) scale(1.08); }
+            80% { transform: translate(6px, 4px) rotate(10deg) scale(1.04); }
+            100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+        }
+        .dice-shaking {
+            animation: diceShake 0.22s infinite linear;
+        }
+
+        /* Bát nặn cứng (Rigid Lid) sang trọng */
+        .rigid-bowl {
+            background: radial-gradient(circle at 35% 28%, #3b3529 0%, #1c1915 45%, #090807 85%, #000000 100%);
+            border: 4px solid #ffd700;
+            box-shadow:
+                0 16px 32px rgba(0, 0, 0, 0.92),
+                inset 0 4px 16px rgba(255, 215, 0, 0.45),
+                inset 0 -8px 20px rgba(0, 0, 0, 0.95);
+            cursor: grab;
+            touch-action: none;
+            transition: opacity 0.2s ease;
+        }
+        .rigid-bowl:active {
+            cursor: grabbing;
+        }
+
+        /* Nút Chip vuông bo tròn màu vàng cam */
+        .chip-btn-orange {
+            background: linear-gradient(180deg, #ffbe3b 0%, #f97316 55%, #c2410c 100%);
+            border: 2px solid #fff099;
+            border-radius: 10px;
+            box-shadow: 0 4px 0 #7c2d12, 0 6px 12px rgba(0, 0, 0, 0.65);
+            color: #ffffff;
+            text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.85);
+            transition: transform 0.1s ease, filter 0.15s ease;
+        }
+        .chip-btn-orange:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+        .chip-btn-orange:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #7c2d12;
+        }
+
+        /* Bảng soi cầu vạch kẻ đậm 5 hàng ngang */
+        .bead-grid-table {
+            border-collapse: collapse;
+            background-color: #0b0c10;
+        }
+        .bead-grid-table td {
+            border: 1.5px solid #3f3f46;
+            width: 26px;
+            height: 26px;
+            text-align: center;
+            vertical-align: middle;
+            padding: 0;
+        }
+
+        /* Lá bài Tiến Lên Miền Nam */
+        .playing-card {
+            width: 66px;
+            height: 94px;
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 8px;
+            border: 1.5px solid #94a3b8;
+            box-shadow: -2px 4px 10px rgba(0, 0, 0, 0.65);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            .playing-card {
+                width: 78px;
+                height: 112px;
+            }
+        }
+        .playing-card.selected {
+            transform: translateY(-20px);
+            border-color: #ffd700;
+            box-shadow: 0 0 16px rgba(255, 215, 0, 0.85), 0 10px 18px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b8860b;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="relative select-none">
+
+    <!-- THÔNG BÁO TOAST / HỆ THỐNG (Thay thế hoàn toàn alert) -->
+    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-[200] flex flex-col items-center gap-2 pointer-events-none"></div>
+
+    <!-- ==================== MÀN HÌNH 1: CỔNG GAME LOBBY GO88 ==================== -->
+    <div id="lobby-screen" class="w-full h-full flex flex-col justify-between relative overflow-hidden">
+        
+        <!-- Top Header GO88 -->
+        <header class="w-full flex items-center justify-between px-3 md:px-8 pt-0 z-20 relative">
+            <!-- Bên trái: Thông tin sự kiện / Jackpot mini -->
+            <div class="hidden sm:flex items-center gap-2 bg-black/70 border border-amber-500/50 rounded-full px-3 py-1 mt-2">
+                <i class="fa-solid fa-crown text-amber-400 text-sm animate-pulse"></i>
+                <span class="text-xs text-amber-200 font-semibold">HŨ TÀI XỈU:</span>
+                <span id="lobby-jackpot" class="text-xs md:text-sm font-black text-amber-400">2,489,650,000</span>
+            </div>
+
+            <!-- Chính giữa: Logo GO88 -->
+            <div class="mx-auto go88-header-badge px-10 md:px-16 py-2 md:py-2.5 flex items-center justify-center">
+                <span class="text-2xl md:text-4xl font-black tracking-wider gold-text" style="font-family: 'Cinzel', serif;">GO88</span>
+            </div>
+
+            <!-- Bên phải: Nút Âm thanh & Nạp nhanh -->
+            <div class="flex items-center gap-2 mt-2">
+                <button onclick="quickTopup()" class="bg-gradient-to-b from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-black font-extrabold text-xs px-3 py-1.5 rounded-full shadow-lg border border-yellow-200 flex items-center gap-1 transition active:scale-95">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    <span class="hidden sm:inline">+100M TEST</span>
+                </button>
+                <button id="sound-toggle-lobby" onclick="toggleAudio()" class="w-9 h-9 rounded-full bg-zinc-900/90 border border-amber-500/60 flex items-center justify-center text-amber-400 hover:bg-zinc-800 transition">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Thanh Danh Mục Game Ngang (Giống ảnh mẫu: ALL GAME - HOT - GAME BÀI - SLOTS - LIVE - KHÁC) -->
+        <nav class="w-full max-w-5xl mx-auto px-2 md:px-6 mt-2 md:mt-4 z-10">
+            <div class="category-bar-line flex items-center justify-between gap-1 md:gap-3 overflow-x-auto py-1 no-scrollbar">
+                <button onclick="filterCategory('ALL', this)" class="cat-pill active px-3 md:px-6 py-1.5 md:py-2 text-xs md:text-sm font-extrabold text-amber-200 whitespace-nowrap">ALL GAME</button>
+                <button onclick="filterCategory('HOT', this)" class="cat-pill px-3 md:px-6 py-1.5 md:py-2 text-xs md:text-sm font-extrabold text-amber-200 whitespace-nowrap">HOT</button>
+                <button onclick="filterCategory('CARD', this)" class="cat-pill px-3 md:px-6 py-1.5 md:py-2 text-xs md:text-sm font-extrabold text-amber-200 whitespace-nowrap">GAME BÀI</button>
+                <button onclick="filterCategory('SLOTS', this)" class="cat-pill px-3 md:px-6 py-1.5 md:py-2 text-xs md:text-sm font-extrabold text-amber-200 whitespace-nowrap">SLOTS</button>
+                <button onclick="filterCategory('LIVE', this)" class="cat-pill px-3 md:px-6 py-1.5 md:py-2 text-xs md:text-sm font-extrabold text-amber-200 whitespace-nowrap">LIVE</button>
+                <button onclick="filterCategory('OTHER', this)" class="cat-pill px-3 md:px-6 py-1.5 md:py-2 text-xs md:text-sm font-extrabold text-amber-200 whitespace-nowrap">KHÁC</button>
+            </div>
+        </nav>
+
+        <!-- Khu vực Sảnh Thẻ Game Chính -->
+        <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-2 flex items-center justify-center overflow-y-auto">
+            <div id="lobby-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 w-full max-w-4xl items-center justify-items-center my-auto">
+                
+                <!-- THẺ 1: TÀI XỈU CÂN CỬA (Nền cam rực rỡ giống ảnh mẫu) -->
+                <div data-cat="ALL HOT LIVE" onclick="openTaiXiuRoom('NORMAL')" class="game-card-taixiu w-full max-w-[260px] h-[310px] md:h-[340px] rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer relative overflow-hidden group">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-yellow-300/20 rounded-full blur-xl"></div>
+                    
+                    <!-- Nhãn trạng thái phiên -->
+                    <div class="w-full flex items-center justify-between text-[11px] font-bold bg-black/40 px-2.5 py-1 rounded-full border border-amber-300/40">
+                        <span class="text-yellow-200 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span> CÂN CỬA</span>
+                        <span id="lobby-normal-timer" class="text-white font-black">25s</span>
+                    </div>
+
+                    <!-- 3 Viên Xúc Xắc 3D xếp hình tam giác -->
+                    <div class="relative w-36 h-32 flex items-center justify-center my-1">
+                        <!-- Viên trên đỉnh tâm tam giác -->
+                        <div class="absolute top-1 left-1/2 -translate-x-1/2 transform -rotate-6 group-hover:scale-110 transition">
+                            <div class="dice-face scale-90">
+                                <span></span><span></span><span></span>
+                                <span></span><span class="pip pip-red pip-one"></span><span></span>
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <!-- Viên dưới trái -->
+                        <div class="absolute bottom-1 left-3 transform rotate-12 group-hover:scale-110 transition">
+                            <div class="dice-face scale-90">
+                                <span class="pip pip-black"></span><span></span><span></span>
+                                <span></span><span class="pip pip-black"></span><span></span>
+                                <span></span><span></span><span class="pip pip-black"></span>
+                            </div>
+                        </div>
+                        <!-- Viên dưới phải -->
+                        <div class="absolute bottom-1 right-3 transform -rotate-12 group-hover:scale-110 transition">
+                            <div class="dice-face scale-90">
+                                <span class="pip pip-red"></span><span></span><span class="pip pip-red"></span>
+                                <span></span><span></span><span></span>
+                                <span class="pip pip-red"></span><span></span><span class="pip pip-red"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h3 class="text-xl font-black tracking-wide text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">TÀI XỈU</h3>
+                        <!-- Dải cầu mini đồng bộ từ phòng chơi -->
+                        <div id="lobby-normal-beads" class="flex items-center justify-center gap-1 mt-1 h-4"></div>
+                    </div>
+
+                    <!-- Ô hiển thị tiền TÀI và XỈU nhảy số liên tục -->
+                    <div class="w-full space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-yellow-200 drop-shadow">TÀI</span>
+                            <div class="flex-1 bg-zinc-900/85 border border-cyan-300/80 rounded-full px-2.5 py-1 flex items-center justify-between shadow-inner">
+                                <span class="w-4 h-4 rounded-full bg-amber-400 text-black font-black text-[10px] flex items-center justify-center">$</span>
+                                <span id="lobby-normal-tai" class="text-xs font-extrabold text-amber-300 tracking-tight">81,880,425</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex-1 bg-zinc-900/85 border border-cyan-300/80 rounded-full px-2.5 py-1 flex items-center justify-between shadow-inner">
+                                <span class="w-4 h-4 rounded-full bg-amber-400 text-black font-black text-[10px] flex items-center justify-center">$</span>
+                                <span id="lobby-normal-xiu" class="text-xs font-extrabold text-amber-300 tracking-tight">83,426,400</span>
+                            </div>
+                            <span class="text-xs font-black text-cyan-200 drop-shadow">XỈU</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THẺ 2: TÀI XỈU MD5 (Nền tím sang trọng giống ảnh mẫu) -->
+                <div data-cat="ALL HOT LIVE" onclick="openTaiXiuRoom('MD5')" class="game-card-md5 w-full max-w-[260px] h-[310px] md:h-[340px] rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer relative overflow-hidden group">
+                    <div class="absolute -top-10 -left-10 w-32 h-32 bg-fuchsia-400/20 rounded-full blur-xl"></div>
+
+                    <div class="w-full flex items-center justify-between text-[11px] font-bold bg-black/40 px-2.5 py-1 rounded-full border border-cyan-300/40">
+                        <span class="text-cyan-300 flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i> CHUẨN MD5</span>
+                        <span id="lobby-md5-timer" class="text-white font-black">25s</span>
+                    </div>
+
+                    <!-- 3 Viên Xúc Xắc 3D -->
+                    <div class="relative w-36 h-32 flex items-center justify-center my-1">
+                        <div class="absolute top-1 left-1/2 -translate-x-1/2 transform rotate-6 group-hover:scale-110 transition">
+                            <div class="dice-face scale-90">
+                                <span class="pip pip-black"></span><span></span><span class="pip pip-black"></span>
+                                <span></span><span class="pip pip-black"></span><span></span>
+                                <span class="pip pip-black"></span><span></span><span class="pip pip-black"></span>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-1 left-3 transform -rotate-12 group-hover:scale-110 transition">
+                            <div class="dice-face scale-90">
+                                <span class="pip pip-black"></span><span></span><span class="pip pip-black"></span>
+                                <span class="pip pip-black"></span><span></span><span class="pip pip-black"></span>
+                                <span class="pip pip-black"></span><span></span><span class="pip pip-black"></span>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-1 right-3 transform rotate-12 group-hover:scale-110 transition">
+                            <div class="dice-face scale-90">
+                                <span></span><span></span><span></span>
+                                <span></span><span class="pip pip-red pip-one"></span><span></span>
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h3 class="text-xl font-black tracking-wide text-cyan-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">TÀI XỈU MD5</h3>
+                        <div id="lobby-md5-beads" class="flex items-center justify-center gap-1 mt-1 h-4"></div>
+                    </div>
+
+                    <!-- Chấm tròn Đen (Tài) & Trắng (Xỉu) kèm tổng cược -->
+                    <div class="w-full space-y-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-zinc-950 border-2 border-amber-400 shadow-md flex-shrink-0" title="Tài"></span>
+                            <div class="flex-1 bg-zinc-900/85 border border-cyan-400/80 rounded-lg px-2.5 py-1 flex items-center justify-between">
+                                <span class="w-4 h-4 rounded-full bg-amber-400 text-black font-black text-[10px] flex items-center justify-center">$</span>
+                                <span id="lobby-md5-tai" class="text-xs font-extrabold text-amber-300">142,510,000</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-white border-2 border-amber-400 shadow-md flex-shrink-0" title="Xỉu"></span>
+                            <div class="flex-1 bg-zinc-900/85 border border-cyan-400/80 rounded-lg px-2.5 py-1 flex items-center justify-between">
+                                <span class="w-4 h-4 rounded-full bg-amber-400 text-black font-black text-[10px] flex items-center justify-center">$</span>
+                                <span id="lobby-md5-xiu" class="text-xs font-extrabold text-amber-300">139,840,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THẺ 3: TIẾN LÊN MIỀN NAM (Chơi thực tế 100% khi chọn) -->
+                <div data-cat="ALL HOT CARD" onclick="openTLMNGame()" class="game-card-tlmn w-full max-w-[260px] h-[310px] md:h-[340px] rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer relative overflow-hidden group">
+                    <div class="w-full flex items-center justify-between text-[11px] font-bold bg-black/40 px-2.5 py-1 rounded-full border border-amber-300/40">
+                        <span class="text-emerald-300 flex items-center gap-1"><i class="fa-solid fa-cards"></i> SOLO 4 NGƯỜI</span>
+                        <span class="text-amber-300 font-black">100% THỰC TẾ</span>
+                    </div>
+
+                    <!-- Minh họa 4 lá bài Tứ Quý Heo -->
+                    <div class="relative w-40 h-32 flex items-center justify-center my-1">
+                        <div class="w-14 h-20 bg-white rounded-lg border border-zinc-400 shadow-xl flex flex-col justify-between p-1.5 text-black font-black text-xs transform -rotate-18 -translate-x-7 group-hover:-translate-x-9 transition">
+                            <span>2♠</span><span class="text-center text-lg">♠</span>
+                        </div>
+                        <div class="w-14 h-20 bg-white rounded-lg border border-zinc-400 shadow-xl flex flex-col justify-between p-1.5 text-black font-black text-xs transform -rotate-6 -translate-x-2 group-hover:-translate-x-3 transition">
+                            <span>2♣</span><span class="text-center text-lg">♣</span>
+                        </div>
+                        <div class="w-14 h-20 bg-white rounded-lg border border-zinc-400 shadow-xl flex flex-col justify-between p-1.5 text-red-600 font-black text-xs transform rotate-6 translate-x-3 group-hover:translate-x-4 transition">
+                            <span>2♦</span><span class="text-center text-lg">♦</span>
+                        </div>
+                        <div class="w-14 h-20 bg-white rounded-lg border-2 border-amber-400 shadow-2xl flex flex-col justify-between p-1.5 text-red-600 font-black text-xs transform rotate-18 translate-x-8 group-hover:translate-x-10 transition">
+                            <span>2♥</span><span class="text-center text-lg">♥</span>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h3 class="text-lg font-black tracking-wide text-amber-300 drop-shadow">TIẾN LÊN MIỀN NAM</h3>
+                        <p class="text-[11px] text-emerald-100/90 mt-0.5">Chặt Heo • Đôi Thông • Tứ Quý</p>
+                    </div>
+
+                    <div class="w-full">
+                        <div class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black font-black text-xs text-center shadow-lg uppercase tracking-wider group-hover:brightness-110">
+                            <i class="fa-solid fa-play mr-1"></i> VÀO BÀN CHƠI NGAY
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THẺ PHỤ CHO SLOTS / KHÁC -->
+                <div data-cat="SLOTS" onclick="showToast('Sảnh Nổ Hũ Thần Tài đang bảo trì nâng cấp Jackpot!', 'info')" class="hidden game-card-extra w-full max-w-[260px] h-[310px] rounded-2xl p-5 bg-gradient-to-b from-amber-900 to-zinc-950 border-2 border-amber-500 flex flex-col items-center justify-between cursor-pointer">
+                    <span class="text-xs font-bold bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full border border-amber-400/40">SLOTS JACKPOT</span>
+                    <i class="fa-solid fa-dharmachakra text-6xl text-amber-400 animate-spin" style="animation-duration: 8s;"></i>
+                    <div class="text-center">
+                        <h3 class="text-lg font-black text-amber-300">TÂY DU KÝ SLOTS</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Nổ hũ X5000 cực khủng</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-amber-400">HŨ: 1,850,000,000</span>
+                </div>
+
+                <div data-cat="OTHER" onclick="showToast('Mini Game Bầu Cua & Xóc Đĩa sắp ra mắt!', 'info')" class="hidden game-card-extra w-full max-w-[260px] h-[310px] rounded-2xl p-5 bg-gradient-to-b from-zinc-800 to-zinc-950 border-2 border-zinc-500 flex flex-col items-center justify-between cursor-pointer">
+                    <span class="text-xs font-bold bg-zinc-700 text-zinc-200 px-3 py-1 rounded-full">MINI GAMES</span>
+                    <i class="fa-solid fa-dice text-6xl text-amber-300"></i>
+                    <div class="text-center">
+                        <h3 class="text-lg font-black text-white">XÓC ĐĨA TỨ LINH</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Sảnh mở rộng đang cập nhật</p>
+                    </div>
+                    <span class="text-xs font-extrabold text-zinc-300">SẮP RA MẮT</span>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Thanh Điều Hướng Dưới Cùng (Giống ảnh mẫu: Avatar + That 123 + Số dư | RÚT TIỀN | NẠP TIỀN | SĂN HŨ | NHIỆM VỤ | HỘP THƯ | MENU) -->
+        <footer class="w-full bg-gradient-to-t from-black via-zinc-900 to-zinc-800 border-t-2 border-amber-500 px-2 md:px-6 py-2 z-20">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                
+                <!-- Thông tin người chơi -->
+                <div class="flex items-center gap-2.5 bg-black/70 border border-amber-500/60 rounded-full pr-4 pl-1.5 py-1">
+                    <div class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-200 p-0.5 shadow-md">
+                        <div class="w-full h-full rounded-full bg-zinc-900 flex items-center justify-center text-amber-400 font-black text-sm">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="text-xs font-bold text-zinc-200 flex items-center gap-1">
+                            <span>That 123</span>
+                            <span class="text-[9px] bg-amber-500 text-black font-black px-1 rounded">VIP 8</span>
+                        </div>
+                        <div class="text-xs md:text-sm font-black text-amber-400 flex items-center gap-1">
+                            <span>$</span>
+                            <span id="global-balance">50,000,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút RÚT TIỀN & NẠP TIỀN nổi bật -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openLobbyModal('withdraw')" class="px-3 md:px-5 py-2 rounded-xl bg-gradient-to-b from-zinc-700 to-zinc-900 border border-amber-400/80 text-amber-300 font-extrabold text-xs hover:brightness-110 active:scale-95 transition shadow">
+                        RÚT TIỀN
+                    </button>
+                    <button onclick="openLobbyModal('deposit')" class="px-4 md:px-7 py-2 rounded-xl bg-gradient-to-b from-lime-400 via-green-500 to-emerald-700 border-2 border-yellow-200 text-white font-black text-xs md:text-sm hover:brightness-110 active:scale-95 transition shadow-[0_0_15px_rgba(34,197,94,0.6)]">
+                        NẠP TIỀN
+                    </button>
+                </div>
+
+                <!-- Các nút chức năng bên phải -->
+                <div class="hidden lg:flex items-center gap-4 text-xs font-extrabold text-amber-200">
+                    <button onclick="openLobbyModal('jackpot')" class="hover:text-amber-400 flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-trophy text-amber-400"></i> SĂN HŨ
+                    </button>
+                    <button onclick="openLobbyModal('mission')" class="hover:text-amber-400 flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-list-check text-amber-400"></i> NHIỆM VỤ
+                    </button>
+                    <button onclick="openLobbyModal('mail')" class="hover:text-amber-400 flex items-center gap-1.5 transition relative">
+                        <i class="fa-solid fa-envelope text-amber-400"></i> HỘP THƯ
+                        <span class="w-2 h-2 rounded-full bg-red-500 absolute -top-1 -right-1.5"></span>
+                    </button>
+                    <button onclick="openLobbyModal('menu')" class="hover:text-amber-400 flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-bars text-amber-400"></i> MENU
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== MÀN HÌNH 2: SẢNH TÀI XỈU (CÂN CỬA & MD5) ==================== -->
+    <div id="taixiu-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-[2px] flex items-center justify-center">
+        
+        <!-- CỬA SỔ BÀN CƯỢC CÓ THỂ KÉO THẢ TỰ DO (DRAGGABLE) -->
+        <div id="taixiu-draggable-board" class="relative w-[96vw] max-w-[740px] rounded-[34px] bg-gradient-to-b from-[#17171f] via-[#0c0c10] to-[#050507] border-[3px] border-amber-500 shadow-[0_25px_70px_rgba(0,0,0,0.95),0_0_30px_rgba(245,158,11,0.25)] p-3 md:p-5 select-none" style="touch-action: none;">
+            
+            <!-- Thanh nắm kéo (Drag Handle) & Tiêu đề Sảnh -->
+            <div id="taixiu-drag-handle" class="w-full flex items-center justify-between pb-2 mb-2 border-b border-zinc-800/90 cursor-move">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[11px] font-black text-amber-300" id="tx-room-badge">TÀI XỈU CÂN CỬA</span>
+                    <span class="text-xs text-zinc-400 font-bold">Phiên: <strong id="tx-session-id" class="text-amber-400">#894210</strong></span>
+                </div>
+                <div class="text-[11px] text-zinc-500 hidden sm:flex items-center gap-1">
+                    <i class="fa-solid fa-arrows-up-down-left-right text-amber-500/70"></i> Kéo thả bàn cược tự do
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="bg-zinc-900 border border-amber-500/40 rounded-full px-2.5 py-0.5 text-xs font-black text-amber-400">
+                        $<span id="tx-user-balance">50,000,000</span>
+                    </div>
+                    <!-- Nút thoát sảnh về cổng game -->
+                    <button onclick="closeTaiXiuRoom()" class="w-8 h-8 rounded-full bg-gradient-to-b from-red-600 to-red-900 border border-amber-300 text-white font-black text-sm flex items-center justify-center hover:brightness-125 active:scale-90 transition shadow-lg" title="Quay lại cổng game">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 7 NÚT CHỨC NĂNG HÌNH TRÒN BỐ TRÍ XUNG QUANH VIỀN BÀN CƯỢC -->
+            <!-- Top-Left: 1. MD5 / Xác thực (i) -->
+            <button onclick="openTxInfoModal('md5')" class="w-9 h-9 rounded-full bg-gradient-to-b from-zinc-800 to-black border-2 border-amber-400 text-amber-300 hover:scale-110 active:scale-95 transition flex items-center justify-center shadow-lg absolute -left-3 top-14 z-30" title="Chuỗi MD5 & Xác thực">
+                <i class="fa-solid fa-info text-xs"></i>
+            </button>
+            <!-- Mid-Left: 2. Hướng dẫn cách chơi (?) -->
+            <button onclick="openTxInfoModal('rules')" class="w-9 h-9 rounded-full bg-gradient-to-b from-zinc-800 to-black border-2 border-amber-400 text-amber-300 hover:scale-110 active:scale-95 transition flex items-center justify-center shadow-lg absolute -left-3 top-1/2 -translate-y-1/2 z-30" title="Luật chơi Tài Xỉu">
+                <i class="fa-solid fa-question text-xs"></i>
+            </button>
+            <!-- Bottom-Left: 3. Dấu chấm than (!) Quy định & Cân cửa -->
+            <button onclick="openTxInfoModal('notice')" class="w-9 h-9 rounded-full bg-gradient-to-b from-zinc-800 to-black border-2 border-amber-400 text-red-400 hover:scale-110 active:scale-95 transition flex items-center justify-center shadow-lg absolute -left-3 bottom-16 z-30" title="Lưu ý & Cơ chế cân cửa">
+                <i class="fa-solid fa-exclamation text-xs"></i>
+            </button>
+
+            <!-- Top-Right: 4. Lịch sử cược cá nhân -->
+            <button onclick="openTxInfoModal('myHistory')" class="w-9 h-9 rounded-full bg-gradient-to-b from-zinc-800 to-black border-2 border-amber-400 text-amber-300 hover:scale-110 active:scale-95 transition flex items-center justify-center shadow-lg absolute -right-3 top-14 z-30" title="Lịch sử cược cá nhân">
+                <i class="fa-solid fa-clock-rotate-left text-xs"></i>
+            </button>
+            <!-- Mid-Right: 5. Lịch sử phiên -->
+            <button onclick="openTxInfoModal('sessionHistory')" class="w-9 h-9 rounded-full bg-gradient-to-b from-zinc-800 to-black border-2 border-amber-400 text-cyan-300 hover:scale-110 active:scale-95 transition flex items-center justify-center shadow-lg absolute -right-3 top-1/2 -translate-y-1/2 z-30" title="Lịch sử phiên">
+                <i class="fa-solid fa-list-ol text-xs"></i>
+            </button>
+            <!-- Bottom-Right: 6. Bảng Top Vinh Danh -->
+            <button onclick="openTxInfoModal('leaderboard')" class="w-9 h-9 rounded-full bg-gradient-to-b from-zinc-800 to-black border-2 border-amber-400 text-yellow-400 hover:scale-110 active:scale-95 transition flex items-center justify-center shadow-lg absolute -right-3 bottom-16 z-30" title="Bảng Top Vinh Danh">
+                <i class="fa-solid fa-trophy text-xs"></i>
+            </button>
+            <!-- Bottom-Center-Right: 7. Bật/Tắt Khung Chat Bot -->
+            <button onclick="toggleBotChatWindow()" class="w-9 h-9 rounded-full bg-gradient-to-b from-amber-500 to-amber-700 border-2 border-yellow-200 text-black hover:scale-110 active:scale-95 transition flex items-center justify-center shadow-lg absolute right-6 -bottom-3.5 z-30" title="Mở / Đóng Chat Trực Tuyến">
+                <i class="fa-solid fa-comments text-xs"></i>
+            </button>
+
+            <!-- Thanh hiển thị chuỗi MD5 trực tiếp (Khi ở sảnh MD5 hoặc hiển thị mã kiểm chứng) -->
+            <div id="tx-md5-strip" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-3 py-1.5 mb-2 flex items-center justify-between gap-2 text-[11px]">
+                <span class="text-amber-400 font-extrabold whitespace-nowrap"><i class="fa-solid fa-key mr-1"></i>MD5:</span>
+                <span id="tx-md5-hash-display" class="font-mono text-zinc-300 truncate select-all">9f86d081884c7d659a2feaa0c55ad015</span>
+                <button onclick="copyCurrentMD5()" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-amber-300 font-bold whitespace-nowrap border border-amber-500/30">
+                    <i class="fa-regular fa-copy"></i> Copy
+                </button>
+            </div>
+
+            <!-- KHU VỰC CHÍNH: CỬA TÀI (TRÁI) - ĐĨA XÚC XẮC & NẮP NẶN (GIỮA) - CỬA XỈU (PHẢI) -->
+            <div class="grid grid-cols-12 gap-2 md:gap-3 items-center my-1 relative">
+                
+                <!-- CỬA TÀI (BÊN TRÁI) -->
+                <div class="col-span-4 flex flex-col items-center bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-2 md:p-3">
+                    <!-- Logo TÀI -->
+                    <div id="logo-tai" class="text-3xl md:text-5xl font-black tracking-wider gold-text transition-transform duration-300">
+                        TÀI
+                    </div>
+                    <div class="text-[10px] text-zinc-400 font-semibold mt-0.5">11 - 17 ĐIỂM</div>
+
+                    <!-- Số lượng người chơi bên Tài nhảy ngẫu nhiên -->
+                    <div class="flex items-center gap-1 text-[11px] text-zinc-300 mt-1.5 bg-zinc-900 px-2.5 py-0.5 rounded-full border border-zinc-700">
+                        <i class="fa-solid fa-users text-amber-400 text-[10px]"></i>
+                        <span id="players-tai" class="font-bold">0</span>
+                    </div>
+
+                    <!-- Tổng tiền cược toàn bàn bên Tài (tăng nảy mượt mà lên tới ~2.5 tỷ) -->
+                    <div class="w-full bg-black border border-amber-500/40 rounded-xl py-1.5 px-2 mt-2 text-center shadow-inner">
+                        <span id="total-bet-tai" class="text-sm md:text-base font-black text-amber-400 tracking-tight">0</span>
+                    </div>
+
+                    <!-- Tiền đã đặt của người chơi (Khóa sau khi ấn ĐẶT CƯỢC) -->
+                    <div class="text-[11px] text-emerald-400 font-bold mt-1 h-4">
+                        Đã đặt: <span id="confirmed-bet-tai">0</span>
+                    </div>
+
+                    <!-- Nút CƯỢC / Ô nhập tiền cược của người chơi -->
+                    <button id="bet-slot-tai" onclick="selectBetSide('TAI')" class="w-full mt-1.5 py-2 rounded-xl bg-gradient-to-b from-zinc-800 to-zinc-950 border-2 border-amber-500/70 hover:border-amber-300 text-amber-300 font-black text-xs md:text-sm tracking-wide shadow-md transition active:scale-95">
+                        CƯỢC
+                    </button>
+                </div>
+
+                <!-- KHU VỰC GIỮA: ĐĨA XÚC XẮC, ĐỒNG HỒ ĐẾM NGƯỢC & NẮP NẶN CỨNG -->
+                <div class="col-span-4 flex flex-col items-center justify-center relative">
+                    
+                    <!-- Trạng thái giai đoạn -->
+                    <div id="tx-phase-label" class="text-[10px] md:text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1.5 bg-zinc-900/90 px-3 py-0.5 rounded-full border border-amber-500/40">
+                        ĐANG ĐẶT CƯỢC
+                    </div>
+
+                    <!-- Đĩa tròn chứa 3 viên xúc xắc & Nắp nặn -->
+                    <div id="dice-bowl-arena" class="relative w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 rounded-full bg-gradient-to-b from-zinc-800 via-zinc-950 to-black border-[5px] border-amber-500 shadow-[0_0_25px_rgba(245,158,11,0.35),inset_0_0_25px_rgba(0,0,0,0.95)] flex items-center justify-center overflow-visible">
+                        
+                        <!-- Lòng đĩa trắng ngà sang trọng -->
+                        <div class="w-[84%] h-[84%] rounded-full bg-gradient-to-b from-zinc-200 via-zinc-300 to-zinc-400 border-2 border-amber-600/60 shadow-inner relative flex items-center justify-center">
+                            
+                            <!-- 3 VIÊN XÚC XẮC XẾP ĐÚNG 3 ĐỈNH TAM GIÁC ĐỀU, VIÊN TRÊN ĐÚNG TÂM GIỮA TRỤC TAM GIÁC -->
+                            <div id="dice-container" class="relative w-full h-full">
+                                <!-- Viên 1: Đỉnh trên chính tâm trục giữa tam giác -->
+                                <div id="die-1" class="absolute top-[13%] left-1/2 -translate-x-1/2 transition-transform duration-300"></div>
+                                <!-- Viên 2: Góc đáy trái tam giác -->
+                                <div id="die-2" class="absolute bottom-[14%] left-[14%] transition-transform duration-300"></div>
+                                <!-- Viên 3: Góc đáy phải tam giác -->
+                                <div id="die-3" class="absolute bottom-[14%] right-[14%] transition-transform duration-300"></div>
+                            </div>
+
+                            <!-- Đồng hồ đếm ngược lớn ở chính giữa khi đang đặt cược -->
+                            <div id="tx-betting-timer-overlay" class="absolute inset-0 rounded-full bg-black/75 flex flex-col items-center justify-center z-10">
+                                <span id="tx-countdown-number" class="text-4xl md:text-5xl font-black gold-text">25</span>
+                                <span class="text-[10px] text-zinc-300 font-bold mt-0.5">GIÂY CƯỢC</span>
+                            </div>
+                        </div>
+
+                        <!-- NẮP NẶN CỨNG (RIGID LID) - Kéo trượt cứng cáp, kéo ra hết đĩa hoặc nhấn đúp là mở -->
+                        <div id="rigid-bowl-lid" class="rigid-bowl hidden absolute inset-0 rounded-full z-20 flex flex-col items-center justify-center">
+                            <div class="w-24 h-24 rounded-full border border-amber-400/40 flex flex-col items-center justify-center pointer-events-none">
+                                <span class="text-base font-black gold-text tracking-widest" style="font-family: 'Cinzel', serif;">GO88</span>
+                                <span class="text-[9px] text-amber-200/80 font-bold mt-0.5">KÉO NẶN BÁT</span>
+                                <span id="tx-squeeze-timer" class="text-sm font-black text-red-400 mt-0.5">15s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hiển thị kết quả tổng điểm sau khi mở bát -->
+                    <div id="tx-result-badge" class="mt-1.5 h-6 flex items-center justify-center">
+                        <span class="text-xs text-zinc-500 font-semibold">Chờ mở bát...</span>
+                    </div>
+                </div>
+
+                <!-- CỬA XỈU (BÊN PHẢI) -->
+                <div class="col-span-4 flex flex-col items-center bg-zinc-950/80 border border-zinc-800/90 rounded-2xl p-2 md:p-3">
+                    <!-- Logo XỈU -->
+                    <div id="logo-xiu" class="text-3xl md:text-5xl font-black tracking-wider text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.45)] transition-transform duration-300">
+                        XỈU
+                    </div>
+                    <div class="text-[10px] text-zinc-400 font-semibold mt-0.5">4 - 10 ĐIỂM</div>
+
+                    <!-- Số lượng người chơi bên Xỉu -->
+                    <div class="flex items-center gap-1 text-[11px] text-zinc-300 mt-1.5 bg-zinc-900 px-2.5 py-0.5 rounded-full border border-zinc-700">
+                        <i class="fa-solid fa-users text-cyan-400 text-[10px]"></i>
+                        <span id="players-xiu" class="font-bold">0</span>
+                    </div>
+
+                    <!-- Tổng tiền cược toàn bàn bên Xỉu -->
+                    <div class="w-full bg-black border border-cyan-500/40 rounded-xl py-1.5 px-2 mt-2 text-center shadow-inner">
+                        <span id="total-bet-xiu" class="text-sm md:text-base font-black text-cyan-300 tracking-tight">0</span>
+                    </div>
+
+                    <!-- Tiền đã đặt của người chơi -->
+                    <div class="text-[11px] text-emerald-400 font-bold mt-1 h-4">
+                        Đã đặt: <span id="confirmed-bet-xiu">0</span>
+                    </div>
+
+                    <!-- Nút CƯỢC / Ô nhập tiền cược -->
+                    <button id="bet-slot-xiu" onclick="selectBetSide('XIU')" class="w-full mt-1.5 py-2 rounded-xl bg-gradient-to-b from-zinc-800 to-zinc-950 border-2 border-cyan-500/70 hover:border-cyan-300 text-cyan-300 font-black text-xs md:text-sm tracking-wide shadow-md transition active:scale-95">
+                        CƯỢC
+                    </button>
+                </div>
+            </div>
+
+            <!-- KHU VỰC CHỌN CHIP MÀU VÀNG CAM BO GÓC & NÚT ĐẶT CƯỢC Ở GIỮA (ẨN/HIỆN KHI ẤN CHỮ CƯỢC) -->
+            <div id="tx-chip-tray-panel" class="hidden mt-2 pt-2 border-t border-zinc-800/90 flex flex-col items-center gap-2 transition-all">
+                <!-- Dãy ô Chip vuông bo tròn màu vàng cam -->
+                <div class="grid grid-cols-5 sm:grid-cols-9 gap-1.5 w-full">
+                    <button onclick="addChipAmount(1000)" class="chip-btn-orange py-1.5 text-xs font-black">1K</button>
+                    <button onclick="addChipAmount(10000)" class="chip-btn-orange py-1.5 text-xs font-black">10K</button>
+                    <button onclick="addChipAmount(50000)" class="chip-btn-orange py-1.5 text-xs font-black">50K</button>
+                    <button onclick="addChipAmount(100000)" class="chip-btn-orange py-1.5 text-xs font-black">100K</button>
+                    <button onclick="addChipAmount(500000)" class="chip-btn-orange py-1.5 text-xs font-black">500K</button>
+                    <button onclick="addChipAmount(1000000)" class="chip-btn-orange py-1.5 text-xs font-black">1M</button>
+                    <button onclick="addChipAmount(5000000)" class="chip-btn-orange py-1.5 text-xs font-black">5M</button>
+                    <button onclick="addChipAmount(10000000)" class="chip-btn-orange py-1.5 text-xs font-black">10M</button>
+                    <button onclick="addChipAllIn()" class="chip-btn-orange py-1.5 text-xs font-black bg-gradient-to-b from-red-500 to-red-800 border-yellow-300">ALL-IN</button>
+                </div>
+
+                <!-- Nút XÁC NHẬN ĐẶT CƯỢC ở chính giữa & Nút HỦY -->
+                <div class="flex items-center justify-center gap-3 w-full mt-0.5">
+                    <button onclick="cancelPendingBet()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-zinc-300 font-extrabold text-xs transition active:scale-95">
+                        HỦY CHỌN
+                    </button>
+                    <button onclick="confirmPlaceBet()" class="px-8 py-2 rounded-xl bg-gradient-to-b from-amber-400 via-orange-500 to-amber-700 border-2 border-yellow-200 text-black font-black text-xs md:text-sm tracking-wider shadow-[0_0_18px_rgba(245,158,11,0.65)] hover:brightness-110 active:scale-95 transition">
+                        ĐẶT CƯỢC
+                    </button>
+                </div>
+            </div>
+
+            <!-- DẢI CẦU MINI CHẤM TRÒN DƯỚI BÀN CƯỢC (Bấm vào để mở Bảng Soi Cầu Chi Tiết) -->
+            <div onclick="openTxInfoModal('roadmap')" class="mt-2.5 bg-zinc-950 border border-zinc-800 hover:border-amber-500/70 rounded-full px-3 py-1.5 flex items-center justify-between cursor-pointer transition group" title="Bấm để xem Bảng Soi Cầu Chi Tiết">
+                <span class="text-[11px] font-extrabold text-amber-400 flex items-center gap-1 whitespace-nowrap mr-2">
+                    <i class="fa-solid fa-chart-line"></i> SOI CẦU:
+                </span>
+                <div id="tx-mini-bead-strip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1 justify-end">
+                    <!-- Chấm tròn Đen (Tài) & Trắng (Xỉu) sẽ được render tự động -->
+                </div>
+                <i class="fa-solid fa-chevron-up text-zinc-500 group-hover:text-amber-400 text-xs ml-2"></i>
+            </div>
+
+        </div>
+
+        <!-- CỬA SỔ BOT CHAT TRỰC TUYẾN CÓ THỂ KÉO THẢ TỰ DO (DRAGGABLE) -->
+        <div id="bot-chat-window" class="fixed bottom-4 right-4 z-[65] w-72 sm:w-80 bg-[#111116]/95 border-2 border-amber-500/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="touch-action: none;">
+            <div id="bot-chat-header" class="bg-gradient-to-r from-zinc-900 via-amber-950/60 to-zinc-900 px-3 py-2 border-b border-amber-500/40 flex items-center justify-between cursor-move">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    <span class="text-xs font-black text-amber-300">KÊNH CHAT CAO THỦ</span>
+                </div>
+                <button onclick="toggleBotChatWindow()" class="text-zinc-400 hover:text-white text-xs px-1.5">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+            </div>
+            <div id="bot-chat-messages" class="h-44 overflow-y-auto p-2.5 space-y-1.5 text-xs bg-black/60">
+                <!-- Tin nhắn bot chat tự động liên tục -->
+            </div>
+            <form onsubmit="sendPlayerChat(event)" class="p-1.5 bg-zinc-900 border-t border-zinc-800 flex items-center gap-1.5">
+                <input id="player-chat-input" type="text" maxlength="80" placeholder="Nhập nội dung chat..." class="flex-1 bg-black border border-zinc-700 focus:border-amber-400 rounded-lg px-2.5 py-1 text-xs text-white outline-none">
+                <button type="submit" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-black text-xs">
+                    Gửi
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- ==================== MODAL CHI TIẾT TRONG SẢNH TÀI XỈU (SOI CẦU, MD5, LUẬT, LỊCH SỬ, TOP) ==================== -->
+    <div id="tx-info-modal" class="fixed inset-0 z-[90] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="w-full max-w-2xl bg-[#121218] border-2 border-amber-500 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="px-4 py-3 bg-gradient-to-r from-zinc-900 via-amber-950/50 to-zinc-900 border-b border-amber-500/40 flex items-center justify-between">
+                <h3 id="tx-info-modal-title" class="text-sm md:text-base font-black text-amber-400 uppercase tracking-wide">THÔNG TIN</h3>
+                <button onclick="closeTxInfoModal()" class="w-7 h-7 rounded-full bg-zinc-800 hover:bg-red-600 text-white flex items-center justify-center text-xs transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="tx-info-modal-body" class="p-4 overflow-y-auto text-xs md:text-sm text-zinc-200 space-y-3">
+                <!-- Nội dung động -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MÀN HÌNH 3: GAME BÀI TIẾN LÊN MIỀN NAM (CHƠI THỰC TẾ 100%) ==================== -->
+    <div id="tlmn-screen" class="fixed inset-0 z-50 hidden bg-gradient-to-b from-[#063b29] via-[#04291d] to-[#021710] flex flex-col justify-between p-2 md:p-4 select-none">
+        
+        <!-- Header Bàn Tiến Lên Miền Nam -->
+        <div class="w-full max-w-6xl mx-auto flex items-center justify-between bg-black/50 border border-amber-500/50 rounded-2xl px-3 py-2">
+            <div class="flex items-center gap-2">
+                <button onclick="closeTLMNGame()" class="px-3 py-1.5 rounded-xl bg-red-700 hover:bg-red-600 border border-amber-300 text-white font-black text-xs flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-left"></i> RỜI BÀN
+                </button>
+                <span class="text-xs md:text-sm font-black text-amber-300">TIẾN LÊN MIỀN NAM • MỨC CƯỢC: 1,000,000 / LÁ</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openTLMNHelp()" class="w-8 h-8 rounded-full bg-zinc-800 border border-amber-400 text-amber-300 text-xs flex items-center justify-center">
+                    <i class="fa-solid fa-question"></i>
+                </button>
+                <div class="bg-zinc-900 border border-amber-500/50 rounded-full px-3 py-1 text-xs font-black text-amber-400">
+                    $<span id="tlmn-user-balance">50,000,000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khu vực Bàn Đấu 4 Người -->
+        <div class="flex-1 w-full max-w-6xl mx-auto relative flex flex-col justify-between my-2">
+            
+            <!-- BOT TOP (Người chơi 2 - Đối diện) -->
+            <div class="flex flex-col items-center">
+                <div id="tlmn-seat-2" class="flex items-center gap-2 bg-black/60 border border-zinc-600 rounded-full px-3 py-1">
+                    <i class="fa-solid fa-robot text-amber-400 text-xs"></i>
+                    <span class="text-xs font-bold">Đại Gia SG</span>
+                    <span id="tlmn-count-2" class="px-2 py-0.5 rounded-full bg-amber-500 text-black font-black text-[11px]">13 lá</span>
+                </div>
+                <div id="tlmn-status-2" class="text-[11px] font-bold text-amber-300 h-4 mt-0.5"></div>
+            </div>
+
+            <!-- Hàng giữa: BOT LEFT (Người chơi 3) - BÀN ĐÁNH BÀI TRUNG TÂM - BOT RIGHT (Người chơi 1) -->
+            <div class="flex items-center justify-between gap-2 my-auto">
+                <!-- Bot Left -->
+                <div class="flex flex-col items-center">
+                    <div id="tlmn-seat-3" class="flex flex-col items-center bg-black/60 border border-zinc-600 rounded-2xl p-2 w-20 md:w-24">
+                        <i class="fa-solid fa-user-secret text-cyan-400 text-base"></i>
+                        <span class="text-[11px] font-bold truncate w-full text-center mt-1">Thần Bài 88</span>
+                        <span id="tlmn-count-3" class="mt-1 px-2 py-0.5 rounded-full bg-amber-500 text-black font-black text-[11px]">13 lá</span>
+                    </div>
+                    <div id="tlmn-status-3" class="text-[11px] font-bold text-amber-300 h-4 mt-0.5"></div>
+                </div>
+
+                <!-- Trung tâm bàn đánh bài -->
+                <div class="flex-1 max-w-xl h-44 md:h-52 rounded-[40px] border-2 border-amber-500/40 bg-emerald-950/60 shadow-inner flex flex-col items-center justify-center relative p-3">
+                    <div id="tlmn-turn-banner" class="text-xs font-extrabold text-amber-300 mb-2 bg-black/50 px-3 py-0.5 rounded-full">
+                        Đang chia bài...
+                    </div>
+                    <!-- Các lá bài vừa đánh trên bàn -->
+                    <div id="tlmn-table-cards" class="flex items-center justify-center -space-x-4 md:-space-x-5 min-h-[100px]">
+                        <span class="text-xs text-emerald-300/60 italic">Chưa có bài trên bàn</span>
+                    </div>
+                    <div id="tlmn-last-player-label" class="text-[11px] text-emerald-200 font-semibold mt-1 h-4"></div>
+                </div>
+
+                <!-- Bot Right -->
+                <div class="flex flex-col items-center">
+                    <div id="tlmn-seat-1" class="flex flex-col items-center bg-black/60 border border-zinc-600 rounded-2xl p-2 w-20 md:w-24">
+                        <i class="fa-solid fa-crown text-yellow-400 text-base"></i>
+                        <span class="text-[11px] font-bold truncate w-full text-center mt-1">Vua Xì Tố</span>
+                        <span id="tlmn-count-1" class="mt-1 px-2 py-0.5 rounded-full bg-amber-500 text-black font-black text-[11px]">13 lá</span>
+                    </div>
+                    <div id="tlmn-status-1" class="text-[11px] font-bold text-amber-300 h-4 mt-0.5"></div>
+                </div>
+            </div>
+
+            <!-- Khu vực Người Chơi Chính (Dưới cùng) -->
+            <div class="flex flex-col items-center">
+                <!-- Nút điều khiển lượt đánh -->
+                <div class="flex items-center gap-2.5 mb-3">
+                    <button id="tlmn-btn-sort" onclick="sortPlayerHand()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-amber-400/60 text-amber-300 font-extrabold text-xs shadow">
+                        <i class="fa-solid fa-arrow-down-1-9 mr-1"></i> XẾP BÀI
+                    </button>
+                    <button id="tlmn-btn-pass" onclick="playerPassTurn()" class="px-5 py-2 rounded-xl bg-gradient-to-b from-red-600 to-red-900 border border-red-300 text-white font-black text-xs md:text-sm shadow-lg disabled:opacity-40">
+                        BỎ LƯỢT
+                    </button>
+                    <button id="tlmn-btn-play" onclick="playerPlaySelected()" class="px-6 py-2 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 border-2 border-yellow-200 text-black font-black text-xs md:text-sm shadow-lg disabled:opacity-40">
+                        ĐÁNH BÀI
+                    </button>
+                    <button id="tlmn-btn-new" onclick="startNewTLMNMatch()" class="hidden px-6 py-2 rounded-xl bg-gradient-to-b from-lime-400 to-emerald-600 border-2 border-yellow-200 text-black font-black text-xs md:text-sm shadow-lg animate-bounce">
+                        VÁN MỚI
+                    </button>
+                </div>
+
+                <!-- Bài trên tay người chơi -->
+                <div id="tlmn-player-hand" class="flex items-center justify-center -space-x-6 sm:-space-x-5 md:-space-x-4 pb-2 overflow-x-auto max-w-full px-4">
+                    <!-- 13 lá bài của người chơi -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. KHỞI TẠO HỆ THỐNG ÂM THANH (WEB AUDIO API - KHÔNG CẦN FILE NGOÀI)
+           ========================================================================= */
+        const AudioSys = {
+            ctx: null,
+            enabled: true,
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+            },
+            playTone(freq, type = 'sine', duration = 0.1, vol = 0.08) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            },
+            chip() { this.playTone(950, 'triangle', 0.08, 0.12); },
+            confirm() {
+                this.playTone(620, 'sine', 0.1, 0.12);
+                setTimeout(() => this.playTone(880, 'sine', 0.18, 0.14), 80);
+            },
+            win() {
+                [523, 659, 784, 1046].forEach((f, idx) => {
+                    setTimeout(() => this.playTone(f, 'triangle', 0.25, 0.15), idx * 90);
+                });
+            },
+            card() { this.playTone(420, 'sine', 0.06, 0.1); }
+        };
+
+        function toggleAudio() {
+            AudioSys.enabled = !AudioSys.enabled;
+            const icon = document.querySelector('#sound-toggle-lobby i');
+            icon.className = AudioSys.enabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-red-400';
+            showToast(AudioSys.enabled ? 'Đã bật âm thanh hiệu ứng' : 'Đã tắt âm thanh', 'info');
+        }
+
+        /* =========================================================================
+           2. TRẠNG THÁI TOÀN CỤC & HÀM TIỆN ÍCH
+           ========================================================================= */
+        const MAX_BALANCE = 2500000000; // Giới hạn ~2.5 tỷ
+        let userBalance = 50000000; // 50,000,000 khởi điểm
+
+        function formatMoney(num) {
+            return Math.floor(num).toLocaleString('en-US');
+        }
+
+        function updateBalanceUI() {
+            if (userBalance > MAX_BALANCE) userBalance = MAX_BALANCE;
+            if (userBalance < 0) userBalance = 0;
+            const formatted = formatMoney(userBalance);
+            document.getElementById('global-balance').textContent = formatted;
+            document.getElementById('tx-user-balance').textContent = formatted;
+            document.getElementById('tlmn-user-balance').textContent = formatted;
+        }
+
+        function quickTopup() {
+            if (userBalance >= MAX_BALANCE) {
+                showToast('Số dư đã đạt ngưỡng tối đa 2,500,000,000!', 'warning');
+                return;
+            }
+            userBalance = Math.min(MAX_BALANCE, userBalance + 100000000);
+            updateBalanceUI();
+            AudioSys.win();
+            showToast('Đã cộng +100,000,000 trải nghiệm vào tài khoản!', 'success');
+        }
+
+        // Hệ thống thông báo Toast (tuyệt đối không dùng alert)
+        function showToast(message, type = 'info', duration = 2200) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            let bgClass = 'bg-zinc-900 border-amber-400 text-amber-200';
+            let iconHtml = '<i class="fa-solid fa-circle-info text-amber-400"></i>';
+
+            if (type === 'success') {
+                bgClass = 'bg-emerald-950/95 border-lime-400 text-lime-200';
+                iconHtml = '<i class="fa-solid fa-circle-check text-lime-400"></i>';
+            } else if (type === 'warning') {
+                bgClass = 'bg-amber-950/95 border-amber-400 text-amber-200';
+                iconHtml = '<i class="fa-solid fa-triangle-exclamation text-amber-400"></i>';
+            } else if (type === 'error') {
+                bgClass = 'bg-red-950/95 border-red-400 text-red-200';
+                iconHtml = '<i class="fa-solid fa-circle-xmark text-red-400"></i>';
+            }
+
+            toast.className = `px-4 py-2 rounded-full border-2 ${bgClass} shadow-2xl text-xs md:text-sm font-extrabold flex items-center gap-2 transition-all duration-300 transform scale-95 opacity-0`;
+            toast.innerHTML = `${iconHtml} <span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('scale-95', 'opacity-0');
+                toast.classList.add('scale-100', 'opacity-100');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        // Lọc danh mục ở Cổng Game Lobby
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.cat-pill').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            AudioSys.chip();
+
+            const cards = document.querySelectorAll('#lobby-cards-grid > div');
+            cards.forEach(card => {
+                const cats = card.getAttribute('data-cat') || '';
+                if (cats.includes(cat)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function openLobbyModal(type) {
+            const titles = {
+                deposit: 'NẠP TIỀN NHANH GO88',
+                withdraw: 'RÚT TIỀN VỀ NGÂN HÀNG',
+                jackpot: 'SỰ KIỆN SĂN HŨ TÀI XỈU',
+                mission: 'NHIỆM VỤ HẰNG NGÀY',
+                mail: 'HỘP THƯ HỆ THỐNG',
+                menu: 'CÀI ĐẶT & HỖ TRỢ'
+            };
+            let html = '';
+            if (type === 'deposit') {
+                html = `
+                    <p class="text-zinc-300">Chọn gói nạp trải nghiệm nhanh (Tối đa 2,500,000,000):</p>
+                    <div class="grid grid-cols-3 gap-2 my-3">
+                        <button onclick="addDeposit(10000000)" class="chip-btn-orange py-3 font-black text-sm">+10,000,000</button>
+                        <button onclick="addDeposit(50000000)" class="chip-btn-orange py-3 font-black text-sm">+50,000,000</button>
+                        <button onclick="addDeposit(200000000)" class="chip-btn-orange py-3 font-black text-sm">+200,000,000</button>
+                    </div>
+                `;
+            } else if (type === 'withdraw') {
+                html = `
+                    <p class="text-zinc-300">Số dư khả dụng hiện tại: <strong class="text-amber-400">$${formatMoney(userBalance)}</strong></p>
+                    <p class="text-xs text-zinc-400 mt-1">Hệ thống mô phỏng giải trí không sử dụng tiền thật. Bạn có thể trải nghiệm đặt cược thoải mái trong sảnh.</p>
+                `;
+            } else if (type === 'jackpot') {
+                html = `
+                    <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-center">
+                        <div class="text-xs text-amber-300 font-bold">QUỸ THƯỞNG NỔ HŨ HIỆN TẠI</div>
+                        <div class="text-2xl font-black text-amber-400 mt-1">$2,489,650,000</div>
+                        <p class="text-xs text-zinc-300 mt-2">Khi 3 viên xúc xắc ra <strong>Bão 1-1-1</strong> (Xỉu) hoặc <strong>Bão 6-6-6</strong> (Tài), người chơi đặt đúng cửa sẽ chia thưởng quỹ Nổ Hũ!</p>
+                    </div>
+                `;
+            } else {
+                html = `<p class="text-zinc-300">Chào mừng <strong>That 123</strong> đến với cổng game giải trí mô phỏng GO88. Chúc bạn chơi game vui vẻ và thắng lớn!</p>`;
+            }
+            document.getElementById('tx-info-modal-title').textContent = titles[type] || 'THÔNG BÁO';
+            document.getElementById('tx-info-modal-body').innerHTML = html;
+            document.getElementById('tx-info-modal').classList.remove('hidden');
+        }
+
+        function addDeposit(amt) {
+            userBalance = Math.min(MAX_BALANCE, userBalance + amt);
+            updateBalanceUI();
+            AudioSys.win();
+            closeTxInfoModal();
+            showToast(`Nạp thành công +${formatMoney(amt)}!`, 'success');
+        }
+
+        /* =========================================================================
+           3. HỆ THỐNG TÀI XỈU CÂN CỬA & TÀI XỈU MD5 (2 LUỒNG ĐỘC LẬP)
+           ========================================================================= */
+        function generateFakeMD5(seedStr) {
+            let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+            for (let i = 0; i < seedStr.length; i++) {
+                const ch = seedStr.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            const part1 = (h1 >>> 0).toString(16).padStart(8, '0');
+            const part2 = (h2 >>> 0).toString(16).padStart(8, '0');
+            const part3 = ((h1 ^ h2) >>> 0).toString(16).padStart(8, '0');
+            const part4 = ((h1 + h2) >>> 0).toString(16).padStart(8, '0');
+            return (part1 + part2 + part3 + part4).slice(0, 32);
+        }
+
+        // Tạo lịch sử cầu ban đầu thực tế cho mỗi sảnh (có dây bệt đẹp để thể hiện bảng cầu)
+        function createInitialHistory(startId, offsetSeed) {
+            const preset = [
+                [2, 2, 3], [1, 2, 1], [3, 2, 2], [2, 1, 2], [1, 3, 2], [2, 2, 1], // Bệt 6 Xỉu để minh họa bẻ ngang cột
+                [5, 4, 4], [6, 3, 4], [4, 5, 3], // 3 Tài
+                [2, 3, 2], [1, 4, 3], // 2 Xỉu
+                [6, 5, 4], [4, 4, 5], [5, 5, 2], [6, 4, 3] // 4 Tài
+            ];
+            return preset.map((dice, idx) => {
+                const sum = dice[0] + dice[1] + dice[2];
+                const res = sum >= 11 ? 'TAI' : 'XIU';
+                const id = startId + idx;
+                const plain = `GO88_${offsetSeed}_#${id}_[${dice.join('-')}]_${res}`;
+                return {
+                    sessionId: id,
+                    dice,
+                    sum,
+                    result: res,
+                    md5: generateFakeMD5(plain),
+                    plainText: plain
+                };
+            });
+        }
+
+        // Hai phòng độc lập: NORMAL (Cân Cửa) và MD5
+        const rooms = {
+            NORMAL: {
+                key: 'NORMAL',
+                name: 'TÀI XỈU CÂN CỬA',
+                sessionId: 894215,
+                phase: 'BETTING', // 'BETTING' (25s) | 'SQUEEZING' (15s) | 'RESULT' (4s)
+                timer: 25,
+                taiTotal: 0,
+                xiuTotal: 0,
+                taiPlayers: 0,
+                xiuPlayers: 0,
+                targetCapTai: 1850000000,
+                targetCapXiu: 1820000000,
+                nextDice: [4, 5, 3],
+                md5Hash: '',
+                plainText: '',
+                lidRevealed: false,
+                rewardPaid: false,
+                history: createInitialHistory(894200, 'CANCUA')
+            },
+            MD5: {
+                key: 'MD5',
+                name: 'TÀI XỈU MD5',
+                sessionId: 512915,
+                phase: 'BETTING',
+                timer: 25,
+                taiTotal: 0,
+                xiuTotal: 0,
+                taiPlayers: 0,
+                xiuPlayers: 0,
+                targetCapTai: 2150000000,
+                targetCapXiu: 2100000000,
+                nextDice: [1, 2, 4],
+                md5Hash: '',
+                plainText: '',
+                lidRevealed: false,
+                rewardPaid: false,
+                history: createInitialHistory(512900, 'MD5VIP')
+            }
+        };
+
+        let activeRoomKey = null; // null khi ở Lobby, 'NORMAL' hoặc 'MD5' khi mở sảnh
+        let selectedBetSide = null; // 'TAI' | 'XIU' | null
+        let pendingBetAmount = 0; // Số tiền đang chọn trên chip trước khi ấn ĐẶT CƯỢC
+        let confirmedBets = {
+            NORMAL: { TAI: 0, XIU: 0 },
+            MD5: { TAI: 0, XIU: 0 }
+        };
+        let personalBetHistory = []; // Lịch sử cược cá nhân
+
+        // Khởi tạo phiên mới cho phòng (reset 2 bên về 0 rồi tăng dần)
+        function initNewSession(room) {
+            room.sessionId++;
+            room.phase = 'BETTING';
+            room.timer = 25;
+            // Reset tiền cược 2 bên về 0 khi sang ván mới
+            room.taiTotal = 0;
+            room.xiuTotal = 0;
+            room.taiPlayers = 0;
+            room.xiuPlayers = 0;
+
+            // Ngẫu nhiên ngưỡng cân cửa cao nhất lên tới gần 2.5 tỷ
+            room.targetCapTai = Math.floor((0.6 + Math.random() * 1.85) * 1000000000);
+            room.targetCapXiu = Math.floor((0.6 + Math.random() * 1.85) * 1000000000);
+
+            // Tạo sẵn 3 viên xúc xắc & mã MD5 trước khi mở phiên (chuẩn MD5)
+            const d1 = Math.floor(Math.random() * 6) + 1;
+            const d2 = Math.floor(Math.random() * 6) + 1;
+            const d3 = Math.floor(Math.random() * 6) + 1;
+            room.nextDice = [d1, d2, d3];
+            const sum = d1 + d2 + d3;
+            const res = sum >= 11 ? 'TAI' : 'XIU';
+            room.plainText = `GO88_${room.key}_#${room.sessionId}_[${d1}-${d2}-${d3}]_SUM=${sum}_${res}`;
+            room.md5Hash = generateFakeMD5(room.plainText);
+            room.lidRevealed = false;
+            room.rewardPaid = false;
+
+            if (activeRoomKey === room.key) {
+                resetBetControlsUI();
+                resetBowlLidPosition();
+                renderActiveRoomUI();
+            }
+        }
+
+        // Khởi tạo dữ liệu phiên đầu tiên
+        initNewSession(rooms.NORMAL);
+        initNewSession(rooms.MD5);
+
+        // Vòng lặp tăng tiền cược 2 bên nảy mượt mà từ nhỏ -> lớn (mỗi 450ms)
+        setInterval(() => {
+            ['NORMAL', 'MD5'].forEach(key => {
+                const room = rooms[key];
+                if (room.phase === 'BETTING') {
+                    // Tăng dần từ nhỏ đến vài trăm triệu, ngẫu nhiên lên tới gần 2.5 tỷ
+                    const progress = (26 - room.timer) / 25;
+                    const stepTai = Math.floor((Math.random() * 0.08 + 0.02) * room.targetCapTai * (0.4 + progress));
+                    const stepXiu = Math.floor((Math.random() * 0.08 + 0.02) * room.targetCapXiu * (0.4 + progress));
+
+                    room.taiTotal = Math.min(2490000000, room.taiTotal + stepTai);
+                    room.xiuTotal = Math.min(2490000000, room.xiuTotal + stepXiu);
+
+                    room.taiPlayers += Math.floor(Math.random() * 38) + 5;
+                    room.xiuPlayers += Math.floor(Math.random() * 38) + 5;
+                }
+            });
+
+            // Cập nhật số nhảy ở Lobby
+            updateLobbyRoomStats();
+
+            // Cập nhật số nhảy kèm hiệu ứng nảy ở Sảnh đang mở
+            if (activeRoomKey) {
+                const r = rooms[activeRoomKey];
+                animateNumberUpdate('total-bet-tai', formatMoney(r.taiTotal));
+                animateNumberUpdate('total-bet-xiu', formatMoney(r.xiuTotal));
+                animateNumberUpdate('players-tai', formatMoney(r.taiPlayers));
+                animateNumberUpdate('players-xiu', formatMoney(r.xiuPlayers));
+            }
+        }, 480);
+
+        function animateNumberUpdate(elId, newText) {
+            const el = document.getElementById(elId);
+            if (!el || el.textContent === newText) return;
+            el.textContent = newText;
+            el.classList.remove('num-bounce');
+            void el.offsetWidth; // Trigger reflow để chạy lại animation nảy
+            el.classList.add('num-bounce');
+        }
+
+        // Vòng lặp đếm ngược 1 giây cho cả 2 phòng
+        setInterval(() => {
+            ['NORMAL', 'MD5'].forEach(key => {
+                const room = rooms[key];
+                room.timer--;
+
+                if (room.phase === 'BETTING') {
+                    if (room.timer <= 0) {
+                        // Hết 25s đặt cược -> Cân cửa & chuyển sang giai đoạn Nặn Bát 15 giây
+                        const balanced = Math.min(room.taiTotal, room.xiuTotal);
+                        room.taiTotal = balanced;
+                        room.xiuTotal = balanced;
+                        room.phase = 'SQUEEZING';
+                        room.timer = 15;
+
+                        if (activeRoomKey === key) {
+                            cancelPendingBet();
+                            renderDiceFaces(room.nextDice);
+                            showBowlLidForSqueeze();
+                            showToast('Hết giờ đặt cược! Mời bạn kéo nắp nặn bát (15s)', 'info', 2000);
+                        }
+                    }
+                } else if (room.phase === 'SQUEEZING') {
+                    if (room.timer <= 0 && !room.lidRevealed) {
+                        // Hết 15s mà người chơi chưa kéo hết nắp -> Tự động mở bát & trả thưởng
+                        revealRoomResult(room, true);
+                    }
+                } else if (room.phase === 'RESULT') {
+                    if (room.timer <= 0) {
+                        initNewSession(room);
+                    }
+                }
+            });
+
+            updateLobbyRoomStats();
+            if (activeRoomKey) {
+                renderActiveRoomTimers();
+            }
+        }, 1000);
+
+        function updateLobbyRoomStats() {
+            document.getElementById('lobby-normal-tai').textContent = formatMoney(rooms.NORMAL.taiTotal);
+            document.getElementById('lobby-normal-xiu').textContent = formatMoney(rooms.NORMAL.xiuTotal);
+            document.getElementById('lobby-normal-timer').textContent = rooms.NORMAL.phase === 'BETTING' ? `${rooms.NORMAL.timer}s` : 'MỞ BÁT';
+
+            document.getElementById('lobby-md5-tai').textContent = formatMoney(rooms.MD5.taiTotal);
+            document.getElementById('lobby-md5-xiu').textContent = formatMoney(rooms.MD5.xiuTotal);
+            document.getElementById('lobby-md5-timer').textContent = rooms.MD5.phase === 'BETTING' ? `${rooms.MD5.timer}s` : 'MỞ BÁT';
+
+            renderMiniBeads('lobby-normal-beads', rooms.NORMAL.history.slice(-8), true);
+            renderMiniBeads('lobby-md5-beads', rooms.MD5.history.slice(-8), true);
+        }
+
+        /* =========================================================================
+           4. MỞ / ĐÓNG SẢNH TÀI XỈU & LOGIC ĐẶT CƯỢC CHIP
+           ========================================================================= */
+        function openTaiXiuRoom(roomKey) {
+            activeRoomKey = roomKey;
+            const room = rooms[roomKey];
+            document.getElementById('taixiu-overlay').classList.remove('hidden');
+            document.getElementById('tx-room-badge').textContent = room.name;
+            AudioSys.chip();
+
+            resetBetControlsUI();
+            renderDiceFaces(room.nextDice);
+            renderActiveRoomUI();
+            renderActiveRoomTimers();
+        }
+
+        function closeTaiXiuRoom() {
+            activeRoomKey = null;
+            selectedBetSide = null;
+            pendingBetAmount = 0;
+            document.getElementById('taixiu-overlay').classList.add('hidden');
+            updateLobbyRoomStats();
+            AudioSys.chip();
+        }
+
+        function renderActiveRoomUI() {
+            if (!activeRoomKey) return;
+            const room = rooms[activeRoomKey];
+            document.getElementById('tx-session-id').textContent = `#${room.sessionId}`;
+            document.getElementById('tx-md5-hash-display').textContent = room.md5Hash;
+            document.getElementById('total-bet-tai').textContent = formatMoney(room.taiTotal);
+            document.getElementById('total-bet-xiu').textContent = formatMoney(room.xiuTotal);
+            document.getElementById('players-tai').textContent = formatMoney(room.taiPlayers);
+            document.getElementById('players-xiu').textContent = formatMoney(room.xiuPlayers);
+
+            const myBets = confirmedBets[activeRoomKey];
+            document.getElementById('confirmed-bet-tai').textContent = formatMoney(myBets.TAI);
+            document.getElementById('confirmed-bet-xiu').textContent = formatMoney(myBets.XIU);
+
+            // Xóa hiệu ứng nháy thắng cũ nếu đang phiên mới
+            if (room.phase === 'BETTING') {
+                document.getElementById('logo-tai').classList.remove('win-glow-active');
+                document.getElementById('logo-xiu').classList.remove('win-glow-active');
+                document.getElementById('tx-result-badge').innerHTML = `<span class="text-xs text-zinc-500 font-semibold">Đang nhận cược...</span>`;
+            }
+
+            renderMiniBeads('tx-mini-bead-strip', room.history.slice(-16), false);
+        }
+
+        function renderActiveRoomTimers() {
+            if (!activeRoomKey) return;
+            const room = rooms[activeRoomKey];
+            const phaseLabel = document.getElementById('tx-phase-label');
+            const betOverlay = document.getElementById('tx-betting-timer-overlay');
+            const lid = document.getElementById('rigid-bowl-lid');
+
+            if (room.phase === 'BETTING') {
+                phaseLabel.textContent = 'ĐANG ĐẶT CƯỢC';
+                phaseLabel.className = 'text-[10px] md:text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1.5 bg-zinc-900/90 px-3 py-0.5 rounded-full border border-amber-500/40';
+                betOverlay.classList.remove('hidden');
+                document.getElementById('tx-countdown-number').textContent = room.timer;
+                lid.classList.add('hidden');
+            } else if (room.phase === 'SQUEEZING') {
+                betOverlay.classList.add('hidden');
+                if (!room.lidRevealed) {
+                    phaseLabel.textContent = 'KÉO NẮP NẶN BÁT';
+                    phaseLabel.className = 'text-[10px] md:text-xs font-extrabold uppercase tracking-wider text-red-400 mb-1.5 bg-red-950/80 px-3 py-0.5 rounded-full border border-red-400/50 animate-pulse';
+                    lid.classList.remove('hidden');
+                    document.getElementById('tx-squeeze-timer').textContent = `${room.timer}s`;
+                }
+            } else if (room.phase === 'RESULT') {
+                betOverlay.classList.add('hidden');
+                lid.classList.add('hidden');
+                phaseLabel.textContent = `PHIÊN MỚI SAU ${room.timer}s`;
+                phaseLabel.className = 'text-[10px] md:text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1.5 bg-emerald-950/80 px-3 py-0.5 rounded-full border border-emerald-400/50';
+            }
+        }
+
+        // Bước 1: Khi ấn vào chữ CƯỢC ở bên TÀI hoặc XỈU -> hiển thị số 0 bên trong & hiện dãy ô chip bên ngoài
+        function selectBetSide(side) {
+            if (!activeRoomKey) return;
+            const room = rooms[activeRoomKey];
+            if (room.phase !== 'BETTING') {
+                showToast('Đã hết thời gian đặt cược phiên này!', 'warning');
+                return;
+            }
+            AudioSys.chip();
+
+            if (selectedBetSide !== side) {
+                selectedBetSide = side;
+                pendingBetAmount = 0;
+            }
+
+            const btnTai = document.getElementById('bet-slot-tai');
+            const btnXiu = document.getElementById('bet-slot-xiu');
+
+            if (side === 'TAI') {
+                btnTai.textContent = formatMoney(pendingBetAmount);
+                btnTai.className = 'w-full mt-1.5 py-2 rounded-xl bg-amber-500/20 border-2 border-amber-300 text-amber-300 font-black text-sm tracking-wide shadow-[0_0_12px_rgba(245,158,11,0.5)]';
+                btnXiu.textContent = 'CƯỢC';
+                btnXiu.className = 'w-full mt-1.5 py-2 rounded-xl bg-gradient-to-b from-zinc-800 to-zinc-950 border-2 border-cyan-500/70 text-cyan-300 font-black text-xs md:text-sm tracking-wide shadow-md';
+            } else {
+                btnXiu.textContent = formatMoney(pendingBetAmount);
+                btnXiu.className = 'w-full mt-1.5 py-2 rounded-xl bg-cyan-500/20 border-2 border-cyan-300 text-cyan-200 font-black text-sm tracking-wide shadow-[0_0_12px_rgba(34,211,238,0.5)]';
+                btnTai.textContent = 'CƯỢC';
+                btnTai.className = 'w-full mt-1.5 py-2 rounded-xl bg-gradient-to-b from-zinc-800 to-zinc-950 border-2 border-amber-500/70 text-amber-300 font-black text-xs md:text-sm tracking-wide shadow-md';
+            }
+
+            // Hiển thị ô chip màu vàng cam & nút ĐẶT CƯỢC ở giữa
+            document.getElementById('tx-chip-tray-panel').classList.remove('hidden');
+        }
+
+        // Bước 2: Ấn chọn các ô Chip bên ngoài -> số tiền tự động cộng lên bên trong ô cửa đã chọn
+        function addChipAmount(amount) {
+            if (!selectedBetSide || !activeRoomKey) return;
+            const room = rooms[activeRoomKey];
+            if (room.phase !== 'BETTING') return;
+
+            if (pendingBetAmount + amount > userBalance) {
+                showToast('Số dư không đủ để chọn thêm chip này!', 'error');
+                return;
+            }
+            AudioSys.chip();
+            pendingBetAmount += amount;
+            const slotEl = document.getElementById(selectedBetSide === 'TAI' ? 'bet-slot-tai' : 'bet-slot-xiu');
+            slotEl.textContent = formatMoney(pendingBetAmount);
+        }
+
+        function addChipAllIn() {
+            if (!selectedBetSide || !activeRoomKey) return;
+            if (userBalance <= 0) {
+                showToast('Số dư của bạn đang bằng 0!', 'error');
+                return;
+            }
+            AudioSys.chip();
+            pendingBetAmount = userBalance;
+            const slotEl = document.getElementById(selectedBetSide === 'TAI' ? 'bet-slot-tai' : 'bet-slot-xiu');
+            slotEl.textContent = formatMoney(pendingBetAmount);
+        }
+
+        function cancelPendingBet() {
+            selectedBetSide = null;
+            pendingBetAmount = 0;
+            resetBetControlsUI();
+        }
+
+        function resetBetControlsUI() {
+            const btnTai = document.getElementById('bet-slot-tai');
+            const btnXiu = document.getElementById('bet-slot-xiu');
+            btnTai.textContent = 'CƯỢC';
+            btnTai.className = 'w-full mt-1.5 py-2 rounded-xl bg-gradient-to-b from-zinc-800 to-zinc-950 border-2 border-amber-500/70 hover:border-amber-300 text-amber-300 font-black text-xs md:text-sm tracking-wide shadow-md transition active:scale-95';
+            btnXiu.textContent = 'CƯỢC';
+            btnXiu.className = 'w-full mt-1.5 py-2 rounded-xl bg-gradient-to-b from-zinc-800 to-zinc-950 border-2 border-cyan-500/70 hover:border-cyan-300 text-cyan-300 font-black text-xs md:text-sm tracking-wide shadow-md transition active:scale-95';
+            document.getElementById('tx-chip-tray-panel').classList.add('hidden');
+        }
+
+        // Bước 3: Ấn ĐẶT CƯỢC ở giữa -> Xác nhận cược, ẩn ô chip, thông báo 2 giây
+        function confirmPlaceBet() {
+            if (!activeRoomKey || !selectedBetSide) return;
+            const room = rooms[activeRoomKey];
+            if (room.phase !== 'BETTING') {
+                showToast('Đã hết giờ đặt cược!', 'warning');
+                return;
+            }
+            if (pendingBetAmount <= 0) {
+                showToast('Vui lòng chọn mệnh giá chip trước khi đặt cược!', 'warning');
+                return;
+            }
+            if (pendingBetAmount > userBalance) {
+                showToast('Số dư không đủ!', 'error');
+                return;
+            }
+
+            userBalance -= pendingBetAmount;
+            updateBalanceUI();
+
+            confirmedBets[activeRoomKey][selectedBetSide] += pendingBetAmount;
+            if (selectedBetSide === 'TAI') {
+                room.taiTotal += pendingBetAmount;
+                room.taiPlayers += 1;
+            } else {
+                room.xiuTotal += pendingBetAmount;
+                room.xiuPlayers += 1;
+            }
+
+            AudioSys.confirm();
+            // Thông báo đã đặt cược thành công 2 giây thực tế
+            showToast(`Đã đặt cược thành công ${formatMoney(pendingBetAmount)} vào cửa ${selectedBetSide === 'TAI' ? 'TÀI' : 'XỈU'}!`, 'success', 2000);
+
+            selectedBetSide = null;
+            pendingBetAmount = 0;
+            resetBetControlsUI();
+            renderActiveRoomUI();
+        }
+
+        /* =========================================================================
+           5. VẼ 3 VIÊN XÚC XẮC ĐỨNG THẲNG MẶT CHÍNH & CƠ CHẾ NẶN BÁT CỨNG 15 GIÂY
+           ========================================================================= */
+        function createDiceHTML(value) {
+            // Ma trận 9 ô (index 0..8) cho từng mặt xúc xắc 1..6
+            const layouts = {
+                1: [4],
+                2: [2, 6],
+                3: [2, 4, 6],
+                4: [0, 2, 6, 8],
+                5: [0, 2, 4, 6, 8],
+                6: [0, 2, 3, 5, 6, 8]
+            };
+            const activePips = layouts[value] || [4];
+            const isRed = (value === 1 || value === 4);
+            let cells = '';
+            for (let i = 0; i < 9; i++) {
+                if (activePips.includes(i)) {
+                    const sizeClass = value === 1 ? 'pip-one' : '';
+                    const colorClass = isRed ? 'pip-red' : 'pip-black';
+                    cells += `<span class="pip ${colorClass} ${sizeClass}"></span>`;
+                } else {
+                    cells += `<span></span>`;
+                }
+            }
+            return `<div class="dice-face scale-75 sm:scale-90">${cells}</div>`;
+        }
+
+        function renderDiceFaces(diceArr) {
+            document.getElementById('die-1').innerHTML = createDiceHTML(diceArr[0]);
+            document.getElementById('die-2').innerHTML = createDiceHTML(diceArr[1]);
+            document.getElementById('die-3').innerHTML = createDiceHTML(diceArr[2]);
+        }
+
+        function showBowlLidForSqueeze() {
+            const lid = document.getElementById('rigid-bowl-lid');
+            resetBowlLidPosition();
+            lid.classList.remove('hidden');
+            // Hiệu ứng rung nhẹ lúc mới úp bát
+            lid.classList.add('dice-shaking');
+            setTimeout(() => lid.classList.remove('dice-shaking'), 650);
+        }
+
+        function resetBowlLidPosition() {
+            const lid = document.getElementById('rigid-bowl-lid');
+            lid.style.transform = 'translate(0px, 0px)';
+            lid.dataset.x = '0';
+            lid.dataset.y = '0';
+        }
+
+        // Thiết lập kéo Nắp Nặn Cứng (Rigid Lid) - không biến dạng dẻo, kéo hết ra ngoài đĩa là mở ngay
+        (function setupRigidBowlDrag() {
+            const lid = document.getElementById('rigid-bowl-lid');
+            const arena = document.getElementById('dice-bowl-arena');
+            let isDragging = false;
+            let startX = 0, startY = 0;
+            let origX = 0, origY = 0;
+
+            function onStart(clientX, clientY) {
+                if (!activeRoomKey) return;
+                const room = rooms[activeRoomKey];
+                if (room.phase !== 'SQUEEZING' || room.lidRevealed) return;
+                isDragging = true;
+                startX = clientX;
+                startY = clientY;
+                origX = parseFloat(lid.dataset.x || '0');
+                origY = parseFloat(lid.dataset.y || '0');
+            }
+
+            function onMove(clientX, clientY) {
+                if (!isDragging || !activeRoomKey) return;
+                const room = rooms[activeRoomKey];
+                if (room.phase !== 'SQUEEZING' || room.lidRevealed) {
+                    isDragging = false;
+                    return;
+                }
+                const dx = clientX - startX;
+                const dy = clientY - startY;
+                const nextX = origX + dx;
+                const nextY = origY + dy;
+
+                lid.style.transform = `translate(${nextX}px, ${nextY}px)`;
+                lid.dataset.x = String(nextX);
+                lid.dataset.y = String(nextY);
+
+                // Kiểm tra khoảng cách kéo: nếu kéo nắp ra hết khỏi phạm vi đĩa (> 78% đường kính đĩa) -> Mở ngay!
+                const dist = Math.hypot(nextX, nextY);
+                const threshold = arena.offsetWidth * 0.78;
+                if (dist >= threshold) {
+                    isDragging = false;
+                    revealRoomResult(room, false);
+                }
+            }
+
+            function onEnd() {
+                if (!isDragging || !activeRoomKey) return;
+                isDragging = false;
+                const room = rooms[activeRoomKey];
+                const curX = parseFloat(lid.dataset.x || '0');
+                const curY = parseFloat(lid.dataset.y || '0');
+                const dist = Math.hypot(curX, curY);
+                // Nếu đã kéo quá nửa bát và thả tay -> cũng mở bát công bố luôn
+                if (dist >= arena.offsetWidth * 0.55 && !room.lidRevealed) {
+                    revealRoomResult(room, false);
+                }
+            }
+
+            lid.addEventListener('mousedown', e => { e.stopPropagation(); onStart(e.clientX, e.clientY); });
+            window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onEnd);
+
+            lid.addEventListener('touchstart', e => {
+                e.stopPropagation();
+                if (e.touches.length > 0) onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+            window.addEventListener('touchmove', e => {
+                if (isDragging && e.touches.length > 0) onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+            window.addEventListener('touchend', onEnd);
+
+            // Nhấn đúp vào nắp để mở nhanh
+            lid.addEventListener('dblclick', e => {
+                e.stopPropagation();
+                if (activeRoomKey && rooms[activeRoomKey].phase === 'SQUEEZING') {
+                    revealRoomResult(rooms[activeRoomKey], false);
+                }
+            });
+        })();
+
+        // Công bố kết quả & Tính toán trả thưởng tỷ lệ 1:1.98 (VD: 50,000 -> nhận 99,000)
+        function revealRoomResult(room, isAutoTimeout) {
+            if (room.lidRevealed) return;
+            room.lidRevealed = true;
+            room.phase = 'RESULT';
+            room.timer = 4; // Hiển thị kết quả 4 giây rồi sang phiên mới
+
+            const [d1, d2, d3] = room.nextDice;
+            const sum = d1 + d2 + d3;
+            const winSide = sum >= 11 ? 'TAI' : 'XIU';
+
+            // Lưu vào lịch sử phiên của phòng
+            room.history.push({
+                sessionId: room.sessionId,
+                dice: [d1, d2, d3],
+                sum,
+                result: winSide,
+                md5: room.md5Hash,
+                plainText: room.plainText
+            });
+            if (room.history.length > 60) room.history.shift();
+
+            // Tính toán tiền thắng/thua cho người chơi ở phòng này
+            const myBets = confirmedBets[room.key];
+            const betOnTai = myBets.TAI;
+            const betOnXiu = myBets.XIU;
+            let totalPayout = 0;
+
+            if (winSide === 'TAI' && betOnTai > 0) {
+                totalPayout = Math.round(betOnTai * 1.98); // Cược 50k -> nhận 99k
+            } else if (winSide === 'XIU' && betOnXiu > 0) {
+                totalPayout = Math.round(betOnXiu * 1.98);
+            }
+
+            // Lưu lịch sử cược cá nhân nếu người chơi có đặt cược
+            if (betOnTai > 0 || betOnXiu > 0) {
+                const nowStr = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+                if (betOnTai > 0) {
+                    personalBetHistory.unshift({
+                        room: room.name,
+                        sessionId: room.sessionId,
+                        time: nowStr,
+                        side: 'TÀI',
+                        amount: betOnTai,
+                        dice: `${d1}-${d2}-${d3} (${sum})`,
+                        payout: winSide === 'TAI' ? Math.round(betOnTai * 1.98) : 0
+                    });
+                }
+                if (betOnXiu > 0) {
+                    personalBetHistory.unshift({
+                        room: room.name,
+                        sessionId: room.sessionId,
+                        time: nowStr,
+                        side: 'XỈU',
+                        amount: betOnXiu,
+                        dice: `${d1}-${d2}-${d3} (${sum})`,
+                        payout: winSide === 'XIU' ? Math.round(betOnXiu * 1.98) : 0
+                    });
+                }
+            }
+
+            // Cộng tiền thưởng vào số dư
+            if (totalPayout > 0) {
+                userBalance = Math.min(MAX_BALANCE, userBalance + totalPayout);
+                updateBalanceUI();
+            }
+
+            // Reset mức cược đã đặt của phiên vừa xong
+            confirmedBets[room.key] = { TAI: 0, XIU: 0 };
+
+            // Nếu người chơi đang ở trong sảnh này, cập nhật hiệu ứng trực quan
+            if (activeRoomKey === room.key) {
+                document.getElementById('rigid-bowl-lid').classList.add('hidden');
+                renderDiceFaces(room.nextDice);
+                renderActiveRoomTimers();
+                renderMiniBeads('tx-mini-bead-strip', room.history.slice(-16), false);
+
+                // Nhấp nháy logo TÀI hoặc XỈU thắng
+                if (winSide === 'TAI') {
+                    document.getElementById('logo-tai').classList.add('win-glow-active');
+                } else {
+                    document.getElementById('logo-xiu').classList.add('win-glow-active');
+                }
+
+                document.getElementById('tx-result-badge').innerHTML = `
+                    <span class="px-3 py-0.5 rounded-full bg-amber-500 text-black font-black text-xs shadow">
+                        ${d1} + ${d2} + ${d3} = ${sum} ĐIỂM (${winSide === 'TAI' ? 'TÀI' : 'XỈU'})
+                    </span>
+                `;
+
+                if (totalPayout > 0) {
+                    AudioSys.win();
+                    showFloatingWinMoney(totalPayout);
+                    showToast(`CHÚC MỪNG THẮNG CƯỢC +${formatMoney(totalPayout)}!`, 'success', 3200);
+                } else if (betOnTai > 0 || betOnXiu > 0) {
+                    showToast(`Kết quả: ${sum} điểm (${winSide === 'TAI' ? 'TÀI' : 'XỈU'}). Chúc bạn may mắn ván sau!`, 'info', 2500);
+                }
+            }
+
+            updateLobbyRoomStats();
+        }
+
+        function showFloatingWinMoney(amount) {
+            const board = document.getElementById('taixiu-draggable-board');
+            const popup = document.createElement('div');
+            popup.className = 'win-money-popup text-2xl md:text-4xl font-black text-amber-400 whitespace-nowrap';
+            popup.textContent = `+${formatMoney(amount)}`;
+            board.appendChild(popup);
+            setTimeout(() => popup.remove(), 3300);
+        }
+
+        /* =========================================================================
+           6. BẢNG SOI CẦU 5 HÀNG NGANG VẠCH KẺ ĐẬM & BẺ NGANG CỘT KHI BỆT
+           ========================================================================= */
+        function renderMiniBeads(containerId, items, small) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const sizeClass = small ? 'w-3.5 h-3.5 text-[8px]' : 'w-5 h-5 text-[10px]';
+            container.innerHTML = items.map(item => {
+                if (item.result === 'TAI') {
+                    return `<span class="${sizeClass} rounded-full bg-zinc-950 border border-amber-400 text-amber-300 font-black flex items-center justify-center flex-shrink-0 shadow" title="Phiên #${item.sessionId}: ${item.sum} điểm (Tài)">${small ? '' : item.sum}</span>`;
+                } else {
+                    return `<span class="${sizeClass} rounded-full bg-white border border-zinc-400 text-black font-black flex items-center justify-center flex-shrink-0 shadow" title="Phiên #${item.sessionId}: ${item.sum} điểm (Xỉu)">${small ? '' : item.sum}</span>`;
+                }
+            }).join('');
+        }
+
+        // Thuật toán xếp lưới cầu 5 hàng ngang chuẩn Big Road:
+        // Khi một dây bệt (Tài hoặc Xỉu) vượt quá 5 hàng dọc, KHÔNG kéo dài xuống dưới nữa mà bẻ ngang sang cột bên cạnh!
+        function buildBigRoadGrid(historyList, maxCols = 20, maxRows = 5) {
+            const grid = Array.from({ length: maxRows }, () => Array(maxCols).fill(null));
+            let col = 0;
+            let row = 0;
+            let streakStartCol = 0;
+            let lastType = null;
+
+            historyList.forEach(item => {
+                if (lastType === null) {
+                    col = 0;
+                    row = 0;
+                    streakStartCol = 0;
+                } else if (item.result === lastType) {
+                    // Cùng kết quả (đang bệt): kiểm tra ô phía dưới có trống và < 5 hàng không
+                    if (row + 1 < maxRows && grid[row + 1][col] === null) {
+                        row++;
+                    } else {
+                        // Đã chạm đáy 5 hàng dọc hoặc bị vướng -> BẺ NGANG SANG CỘT BÊN CẠNH
+                        col++;
+                    }
+                } else {
+                    // Đổi cầu (Tài <-> Xỉu): bắt đầu cột mới ngay sau cột khởi đầu của dây trước
+                    streakStartCol++;
+                    while (streakStartCol < maxCols && grid[0][streakStartCol] !== null) {
+                        streakStartCol++;
+                    }
+                    col = streakStartCol;
+                    row = 0;
+                }
+
+                if (col < maxCols && row < maxRows) {
+                    grid[row][col] = item;
+                }
+                lastType = item.result;
+            });
+
+            return grid;
+        }
+
+        function copyCurrentMD5() {
+            const text = document.getElementById('tx-md5-hash-display').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            AudioSys.chip();
+            showToast('Đã sao chép chuỗi MD5 vào bộ nhớ tạm!', 'success');
+        }
+
+        // Mở các Modal thông tin trong Sảnh Tài Xỉu
+        function openTxInfoModal(type) {
+            if (!activeRoomKey) return;
+            const room = rooms[activeRoomKey];
+            const titleEl = document.getElementById('tx-info-modal-title');
+            const bodyEl = document.getElementById('tx-info-modal-body');
+            AudioSys.chip();
+
+            if (type === 'roadmap') {
+                titleEl.textContent = `BẢNG SOI CẦU CHI TIẾT - ${room.name}`;
+                const recent = room.history.slice(-28);
+                const taiCount = room.history.filter(h => h.result === 'TAI').length;
+                const xiuCount = room.history.length - taiCount;
+                const grid = buildBigRoadGrid(recent, 18, 5);
+
+                let tableHtml = `<table class="bead-grid-table mx-auto">`;
+                for (let r = 0; r < 5; r++) {
+                    tableHtml += `<tr>`;
+                    for (let c = 0; c < 18; c++) {
+                        const cell = grid[r][c];
+                        if (cell) {
+                            const circleClass = cell.result === 'TAI'
+                                ? 'bg-zinc-950 border-2 border-amber-400 text-amber-300'
+                                : 'bg-white border-2 border-zinc-400 text-black';
+                            tableHtml += `<td><div class="w-5 h-5 mx-auto rounded-full ${circleClass} text-[10px] font-black flex items-center justify-center">${cell.sum}</div></td>`;
+                        } else {
+                            tableHtml += `<td></td>`;
+                        }
+                    }
+                    tableHtml += `</tr>`;
+                }
+                tableHtml += `</table>`;
+
+                // Biểu đồ đường tổng điểm 12 phiên gần nhất
+                const last12 = room.history.slice(-12);
+                const points = last12.map((h, i) => {
+                    const x = 20 + i * 42;
+                    const y = 95 - ((h.sum - 3) / 15) * 75;
+                    return { x, y, sum: h.sum, res: h.result };
+                });
+                const polylinePts = points.map(p => `${p.x},${p.y}`).join(' ');
+
+                bodyEl.innerHTML = `
+                    <div class="flex items-center justify-around bg-zinc-900 p-2.5 rounded-xl border border-zinc-700">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-zinc-950 border-2 border-amber-400 inline-block"></span>
+                            <span class="font-black text-amber-400">TÀI: ${taiCount}</span>
+                        </div>
+                        <div class="text-xs text-zinc-400">Tổng ${room.history.length} phiên gần nhất</div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-white border-2 border-zinc-400 inline-block"></span>
+                            <span class="font-black text-white">XỈU: ${xiuCount}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-xs font-bold text-amber-300 mb-1.5">1. Bảng Cầu Bẻ Ngang (5 Hàng Ngang - Vạch Kẻ Đậm):</div>
+                        <div class="overflow-x-auto pb-1">${tableHtml}</div>
+                        <p class="text-[11px] text-zinc-400 mt-1">* Khi cầu bệt quá 5 hàng dọc sẽ tự động bẻ ngang sang cột bên cạnh.</p>
+                    </div>
+
+                    <div>
+                        <div class="text-xs font-bold text-cyan-300 mb-1">2. Biểu Đồ Điểm Số (3 - 18 Điểm):</div>
+                        <svg viewBox="0 0 510 110" class="w-full h-28 bg-zinc-950 border border-zinc-800 rounded-xl">
+                            <line x1="15" y1="55" x2="495" y2="55" stroke="#3f3f46" stroke-dasharray="4" />
+                            <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${polylinePts}" />
+                            ${points.map(p => `
+                                <circle cx="${p.x}" cy="${p.y}" r="8" fill="${p.res === 'TAI' ? '#09090b' : '#ffffff'}" stroke="#f59e0b" stroke-width="1.5" />
+                                <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" font-size="8" font-weight="bold" fill="${p.res === 'TAI' ? '#fcd34d' : '#000000'}">${p.sum}</text>
+                            `).join('')}
+                        </svg>
+                    </div>
+                `;
+            } else if (type === 'md5') {
+                const lastDone = room.history[room.history.length - 1];
+                bodyEl.innerHTML = `
+                    <div class="bg-zinc-900 border border-amber-500/40 rounded-xl p-3 space-y-2">
+                        <div class="font-black text-amber-400">PHIÊN HIỆN TẠI #${room.sessionId} (CHUỖI MÃ HÓA MD5)</div>
+                        <div class="p-2 bg-black rounded-lg font-mono text-xs text-cyan-300 break-all border border-zinc-700">${room.md5Hash}</div>
+                        <p class="text-xs text-zinc-400">Chuỗi MD5 được hệ thống khởi tạo cố định ngay từ đầu phiên trước khi người chơi đặt cược, đảm bảo kết quả không thể bị thay đổi.</p>
+                    </div>
+                    ${lastDone ? `
+                    <div class="bg-zinc-900 border border-emerald-500/40 rounded-xl p-3 space-y-2">
+                        <div class="font-black text-emerald-400">ĐỐI CHIẾU PHIÊN VỪA KẾT THÚC #${lastDone.sessionId}</div>
+                        <div class="text-xs"><span class="text-zinc-400">Chuỗi gốc (Plain Text):</span> <code class="text-amber-300 bg-black px-1.5 py-0.5 rounded">${lastDone.plainText}</code></div>
+                        <div class="text-xs"><span class="text-zinc-400">Mã MD5 tương ứng:</span> <code class="text-cyan-300 bg-black px-1.5 py-0.5 rounded break-all">${lastDone.md5}</code></div>
+                    </div>` : ''}
+                `;
+            } else if (type === 'rules') {
+                titleEl.textContent = 'HƯỚNG DẪN & LUẬT CHƠI TÀI XỈU';
+                bodyEl.innerHTML = `
+                    <div class="space-y-2.5 text-zinc-200 leading-relaxed">
+                        <p><strong class="text-amber-400">1. Quy tắc cơ bản:</strong> Trò chơi sử dụng 3 viên xúc xắc 6 mặt (từ 1 đến 6). Tổng điểm 3 viên xúc xắc từ <strong>4 đến 10 là XỈU</strong>, từ <strong>11 đến 17 là TÀI</strong>.</p>
+                        <p><strong class="text-amber-400">2. Tỷ lệ trả thưởng:</strong> Tỷ lệ thắng chuẩn <strong>1 : 1.98</strong> (đã bao gồm tiền gốc, phí phế 2%). Ví dụ: Bạn đặt cược <strong>50,000</strong> và thắng sẽ nhận về <strong>99,000</strong>.</p>
+                        <p><strong class="text-amber-400">3. Bộ ba đồng nhất (Bão):</strong> Nếu 3 viên xúc xắc ra cùng một số (ví dụ 1-1-1 hoặc 6-6-6), kết quả vẫn tính theo tổng điểm (3 điểm thuộc Xỉu, 18 điểm thuộc Tài) và có cơ hội kích hoạt thưởng Nổ Hũ.</p>
+                        <p><strong class="text-amber-400">4. Thao tác đặt cược & Nặn bát:</strong> Nhấn chữ <strong>CƯỢC</strong> ở cửa muốn chọn -> Chọn mệnh giá Chip -> Nhấn <strong>ĐẶT CƯỢC</strong>. Hết 25s cược, bạn có <strong>15 giây</strong> tự do kéo nắp nặn bát để mở kết quả.</p>
+                    </div>
+                `;
+            } else if (type === 'notice') {
+                titleEl.textContent = 'QUY ĐỊNH BÀN CƯỢC & CƠ CHẾ CÂN CỬA';
+                bodyEl.innerHTML = `
+                    <div class="space-y-2.5 text-zinc-200">
+                        <div class="p-3 rounded-xl bg-red-950/40 border border-red-500/40">
+                            <strong class="text-red-400">Cơ chế Cân Cửa Tự Động:</strong> Khi kết thúc 25 giây đặt cược, hệ thống tự động cân bằng tổng tiền cược giữa hai cửa Tài và Xỉu theo nguyên tắc khớp lệnh ngang nhau. Phần tiền chênh lệch đặt sau sẽ được hoàn trả tự động về tài khoản.
+                        </div>
+                        <p><strong class="text-amber-400">• Giới hạn mức cược:</strong> Từ 1,000 đến 2,500,000,000 mỗi phiên.</p>
+                        <p><strong class="text-amber-400">• Thời gian nặn bát:</strong> Người chơi có tối đa 15 giây để tự kéo nắp mở kết quả. Nếu không nặn, hệ thống tự động mở nắp và trả thưởng ngay khi hết 15 giây.</p>
+                    </div>
+                `;
+            } else if (type === 'myHistory') {
+                titleEl.textContent = 'LỊCH SỬ CƯỢC CÁ NHÂN';
+                if (personalBetHistory.length === 0) {
+                    bodyEl.innerHTML = `<div class="text-center py-8 text-zinc-400">Bạn chưa có giao dịch đặt cược nào trong phiên làm việc này.</div>`;
+                } else {
+                    bodyEl.innerHTML = `
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b border-zinc-700 text-amber-400">
+                                    <th class="py-2">Phiên</th>
+                                    <th>Sảnh</th>
+                                    <th>Cửa</th>
+                                    <th>Tiền Cược</th>
+                                    <th>Kết Quả</th>
+                                    <th class="text-right">Nhận Về</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${personalBetHistory.map(item => `
+                                    <tr class="border-b border-zinc-800/80">
+                                        <td class="py-2 font-bold">#${item.sessionId}</td>
+                                        <td class="text-zinc-400">${item.room.replace('TÀI XỈU ', '')}</td>
+                                        <td class="font-black ${item.side === 'TÀI' ? 'text-amber-400' : 'text-cyan-300'}">${item.side}</td>
+                                        <td>${formatMoney(item.amount)}</td>
+                                        <td>${item.dice}</td>
+                                        <td class="text-right font-black ${item.payout > 0 ? 'text-lime-400' : 'text-zinc-500'}">${item.payout > 0 ? '+' + formatMoney(item.payout) : '0'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                }
+            } else if (type === 'sessionHistory') {
+                titleEl.textContent = `LỊCH SỬ PHIÊN - ${room.name}`;
+                const list = [...room.history].reverse().slice(0, 20);
+                bodyEl.innerHTML = `
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-zinc-700 text-amber-400">
+                                <th class="py-2">Phiên</th>
+                                <th>Xúc Xắc</th>
+                                <th>Tổng</th>
+                                <th>Kết Quả</th>
+                                <th>Mã MD5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${list.map(h => `
+                                <tr class="border-b border-zinc-800/80">
+                                    <td class="py-2 font-bold">#${h.sessionId}</td>
+                                    <td class="font-mono">[${h.dice.join(' - ')}]</td>
+                                    <td class="font-black">${h.sum}</td>
+                                    <td class="font-black ${h.result === 'TAI' ? 'text-amber-400' : 'text-cyan-300'}">${h.result === 'TAI' ? 'TÀI' : 'XỈU'}</td>
+                                    <td class="font-mono text-[10px] text-zinc-400 max-w-[140px] truncate">${h.md5}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else if (type === 'leaderboard') {
+                titleEl.textContent = 'BẢNG TOP VINH DANH CAO THỦ';
+                const topPlayers = [
+                    { name: 'ThầnTài79', win: 2450800000, medal: '🥇' },
+                    { name: 'ĐạiGiaHàNội', win: 1980500000, medal: '🥈' },
+                    { name: 'VuaBắtCầu', win: 1620000000, medal: '🥉' },
+                    { name: 'SátThủMD5', win: 1245900000, medal: '4' },
+                    { name: 'LộcPhát888', win: 980400000, medal: '5' },
+                    { name: 'BạchThủTài', win: 765000000, medal: '6' },
+                    { name: 'PhongTrần99', win: 540200000, medal: '7' }
+                ];
+                bodyEl.innerHTML = `
+                    <div class="space-y-2">
+                        ${topPlayers.map((p, idx) => `
+                            <div class="flex items-center justify-between px-3 py-2 rounded-xl ${idx < 3 ? 'bg-amber-500/15 border border-amber-400/50' : 'bg-zinc-900 border border-zinc-800'}">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 text-center font-black text-sm">${p.medal}</span>
+                                    <span class="font-bold text-white">${p.name}</span>
+                                </div>
+                                <span class="font-black text-amber-400">+$${formatMoney(p.win)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            document.getElementById('tx-info-modal').classList.remove('hidden');
+        }
+
+        function closeTxInfoModal() {
+            document.getElementById('tx-info-modal').classList.add('hidden');
+        }
+
+        /* =========================================================================
+           7. KÉO THẢ MƯỢT MÀ BÀN CƯỢC & CỬA SỔ BOT CHAT TRỰC TUYẾN
+           ========================================================================= */
+        function makeElementDraggable(targetEl, handleEl) {
+            let isDown = false;
+            let startX = 0, startY = 0;
+            let offsetX = 0, offsetY = 0;
+
+            function startDrag(clientX, clientY) {
+                isDown = true;
+                startX = clientX - offsetX;
+                startY = clientY - offsetY;
+            }
+            function moveDrag(clientX, clientY) {
+                if (!isDown) return;
+                offsetX = clientX - startX;
+                offsetY = clientY - startY;
+                targetEl.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+            }
+            function endDrag() {
+                isDown = false;
+            }
+
+            handleEl.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+            window.addEventListener('mouseup', endDrag);
+
+            handleEl.addEventListener('touchstart', e => {
+                if (e.touches.length > 0) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchmove', e => {
+                if (isDown && e.touches.length > 0) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchend', endDrag);
+        }
+
+        makeElementDraggable(
+            document.getElementById('taixiu-draggable-board'),
+            document.getElementById('taixiu-drag-handle')
+        );
+        makeElementDraggable(
+            document.getElementById('bot-chat-window'),
+            document.getElementById('bot-chat-header')
+        );
+
+        function toggleBotChatWindow() {
+            const win = document.getElementById('bot-chat-window');
+            win.classList.toggle('hidden');
+        }
+
+        // Bot chat tự động liên tục thực tế
+        const botNames = ['HùngCầuĐẹp', 'LinhXinh99', 'ĐạiGiaQ7', 'ThánhSoiMD5', 'MinhBéo88', 'TuấnVIP', 'CậuVàng', 'BảoLộc'];
+        const botPhrases = [
+            'Cầu này đang bệt Tài đẹp quá anh em ơi!',
+            'Vừa húp 50M cửa Xỉu ấm áp luôn haha',
+            'Phiên MD5 này chuẩn đét, vào mạnh tay đi ae',
+            'Nặn ra con 6 với con 5 là bú trọn ổ!',
+            'Xin lộc cao thủ ThầnTài79 ván này theo Tài 10M',
+            'Cầu 1-1 đang chạy mượt, anh em chú ý bảng cầu nha',
+            'Bẻ ngang cột 5 hàng rồi, khả năng đảo cầu cao lắm',
+            'Ai vừa nổ hũ 1-1-1 thế khét lẹt!'
+        ];
+
+        function appendChatMessage(sender, text, isMe = false) {
+            const box = document.getElementById('bot-chat-messages');
+            const row = document.createElement('div');
+            row.className = 'leading-snug';
+            row.innerHTML = `<span class="font-extrabold ${isMe ? 'text-lime-400' : 'text-amber-400'}">${sender}:</span> <span class="text-zinc-200">${text}</span>`;
+            box.appendChild(row);
+            if (box.children.length > 35) box.removeChild(box.firstChild);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        setInterval(() => {
+            const name = botNames[Math.floor(Math.random() * botNames.length)];
+            const msg = botPhrases[Math.floor(Math.random() * botPhrases.length)];
+            appendChatMessage(name, msg, false);
+        }, 3200);
+
+        function sendPlayerChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('player-chat-input');
+            const val = input.value.trim();
+            if (!val) return;
+            appendChatMessage('That 123 (Bạn)', val, true);
+            input.value = '';
+        }
+
+        /* =========================================================================
+           8. GAME BÀI TIẾN LÊN MIỀN NAM - CHƠI THỰC TẾ 100% VỚI 3 BOT AI
+           ========================================================================= */
+        // Quy ước lá bài: rank 3..15 (3..10, J=11, Q=12, K=13, A=14, 2=15), suit 0..3 (0:♠, 1:♣, 2:♦, 3:♥)
+        const SUIT_SYMBOLS = ['♠', '♣', '♦', '♥'];
+        const RANK_LABELS = { 3:'3', 4:'4', 5:'5', 6:'6', 7:'7', 8:'8', 9:'9', 10:'10', 11:'J', 12:'Q', 13:'K', 14:'A', 15:'2' };
+        const TLMN_STAKE = 1000000; // 1M / lá
+
+        let tlmnState = {
+            hands: [[], [], [], []], // 0: Người chơi, 1: Bot Phải, 2: Bot Trên, 3: Bot Trái
+            turn: 0,
+            lastCombo: null, // { type, rank, topCard, count, cards }
+            lastPlayer: -1,
+            passed: [false, false, false, false],
+            selectedIndices: new Set(),
+            gameOver: false,
+            botTimer: null
+        };
+
+        function openTLMNGame() {
+            document.getElementById('tlmn-screen').classList.remove('hidden');
+            startNewTLMNMatch();
+        }
+
+        function closeTLMNGame() {
+            if (tlmnState.botTimer) clearTimeout(tlmnState.botTimer);
+            document.getElementById('tlmn-screen').classList.add('hidden');
+        }
+
+        function openTLMNHelp() {
+            document.getElementById('tx-info-modal-title').textContent = 'LUẬT CHƠI TIẾN LÊN MIỀN NAM';
+            document.getElementById('tx-info-modal-body').innerHTML = `
+                <div class="space-y-2 text-zinc-200">
+                    <p><strong class="text-amber-400">• Thứ tự độ mạnh lá bài:</strong> 3 &lt; 4 &lt; 5 &lt; ... &lt; K &lt; A &lt; 2 (Heo). Chất: Bích (♠) &lt; Chuồn (♣) &lt; Rô (♦) &lt; Cơ (♥).</p>
+                    <p><strong class="text-amber-400">• Các bộ hợp lệ:</strong> Rác (1 lá), Đôi (2 lá cùng số), Sám cô (3 lá cùng số), Sảnh (từ 3 lá liên tiếp trở lên, không chứa Heo 2), Đôi thông (3 hoặc 4 đôi liên tiếp), Tứ quý (4 lá cùng số).</p>
+                    <p><strong class="text-amber-400">• Luật Chặt Heo:</strong> 3 đôi thông chặt được 1 Heo; Tứ quý chặt được 1 Heo, đôi Heo hoặc 3 đôi thông; 4 đôi thông chặt được tất cả các loại trên.</p>
+                </div>
+            `;
+            document.getElementById('tx-info-modal').classList.remove('hidden');
+        }
+
+        function cardPower(c) {
+            return c.rank * 4 + c.suit;
+        }
+
+        function startNewTLMNMatch() {
+            if (tlmnState.botTimer) clearTimeout(tlmnState.botTimer);
+
+            // Tạo đủ 52 lá bài tây & xáo trộn Fisher-Yates
+            const deck = [];
+            for (let r = 3; r <= 15; r++) {
+                for (let s = 0; s < 4; s++) {
+                    deck.push({ rank: r, suit: s });
+                }
+            }
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+
+            // Chia đều 13 lá cho 4 người
+            tlmnState.hands = [
+                deck.slice(0, 13).sort((a, b) => cardPower(a) - cardPower(b)),
+                deck.slice(13, 26).sort((a, b) => cardPower(a) - cardPower(b)),
+                deck.slice(26, 39).sort((a, b) => cardPower(a) - cardPower(b)),
+                deck.slice(39, 52).sort((a, b) => cardPower(a) - cardPower(b))
+            ];
+            tlmnState.lastCombo = null;
+            tlmnState.lastPlayer = -1;
+            tlmnState.passed = [false, false, false, false];
+            tlmnState.selectedIndices.clear();
+            tlmnState.gameOver = false;
+
+            // Tìm người giữ 3♠ đi trước (hoặc người chơi đi trước nếu không ai có)
+            let starter = 0;
+            for (let p = 0; p < 4; p++) {
+                if (tlmnState.hands[p].some(c => c.rank === 3 && c.suit === 0)) {
+                    starter = p;
+                    break;
+                }
+            }
+            tlmnState.turn = starter;
+
+            document.getElementById('tlmn-btn-new').classList.add('hidden');
+            for (let p = 1; p <= 3; p++) {
+                document.getElementById(`tlmn-status-${p}`).textContent = '';
+            }
+            AudioSys.card();
+            renderTLMNBoard();
+
+            if (tlmnState.turn !== 0) {
+                scheduleBotTurn();
+            }
+        }
+
+        function sortPlayerHand() {
+            tlmnState.hands[0].sort((a, b) => cardPower(a) - cardPower(b));
+            tlmnState.selectedIndices.clear();
+            AudioSys.card();
+            renderTLMNBoard();
+        }
+
+        // Phân tích tổ hợp bài Tiến Lên Miền Nam hợp lệ
+        function analyzeCombo(cards) {
+            if (!cards || cards.length === 0) return null;
+            const sorted = [...cards].sort((a, b) => cardPower(a) - cardPower(b));
+            const n = sorted.length;
+            const topCard = sorted[n - 1];
+
+            // 1. Rác (Single)
+            if (n === 1) {
+                return { type: 'SINGLE', count: 1, topCard, cards: sorted };
+            }
+            // 2. Đôi (Pair)
+            if (n === 2 && sorted[0].rank === sorted[1].rank) {
+                return { type: 'PAIR', count: 2, topCard, cards: sorted };
+            }
+            // 3. Sám cô (Triple)
+            if (n === 3 && sorted[0].rank === sorted[1].rank && sorted[1].rank === sorted[2].rank) {
+                return { type: 'TRIPLE', count: 3, topCard, cards: sorted };
+            }
+            // 4. Tứ quý (Four of a kind)
+            if (n === 4 && sorted.every(c => c.rank === sorted[0].rank)) {
+                return { type: 'FOUR_KIND', count: 4, topCard, cards: sorted };
+            }
+            // 5. Sảnh (Straight >= 3 lá, không chứa Heo rank 15)
+            if (n >= 3 && sorted.every(c => c.rank < 15)) {
+                let isStraight = true;
+                for (let i = 1; i < n; i++) {
+                    if (sorted[i].rank !== sorted[i - 1].rank + 1) {
+                        isStraight = false;
+                        break;
+                    }
+                }
+                if (isStraight) {
+                    return { type: 'STRAIGHT', count: n, topCard, cards: sorted };
+                }
+            }
+            // 6. Đôi thông (3 đôi thông = 6 lá, 4 đôi thông = 8 lá)
+            if (n >= 6 && n % 2 === 0 && sorted.every(c => c.rank < 15)) {
+                let isPine = true;
+                for (let i = 0; i < n; i += 2) {
+                    if (sorted[i].rank !== sorted[i + 1].rank) isPine = false;
+                    if (i > 0 && sorted[i].rank !== sorted[i - 2].rank + 1) isPine = false;
+                }
+                if (isPine) {
+                    return { type: n === 6 ? 'PINE3' : 'PINE4', count: n, topCard, cards: sorted };
+                }
+            }
+
+            return null;
+        }
+
+        // Kiểm tra bộ bài mới có chặt / đè được bộ bài hiện tại trên bàn không
+        function canBeatCombo(newCombo, tableCombo) {
+            if (!newCombo) return false;
+            if (!tableCombo) return true; // Đang mở vòng mới tự do
+
+            // Chặt Heo & hàng đặc biệt
+            const tableIsSingleTwo = (tableCombo.type === 'SINGLE' && tableCombo.topCard.rank === 15);
+            const tableIsPairTwo = (tableCombo.type === 'PAIR' && tableCombo.topCard.rank === 15);
+
+            if (newCombo.type === 'PINE3') {
+                if (tableIsSingleTwo) return true;
+                if (tableCombo.type === 'PINE3' && cardPower(newCombo.topCard) > cardPower(tableCombo.topCard)) return true;
+            }
+            if (newCombo.type === 'FOUR_KIND') {
+                if (tableIsSingleTwo || tableIsPairTwo || tableCombo.type === 'PINE3') return true;
+                if (tableCombo.type === 'FOUR_KIND' && cardPower(newCombo.topCard) > cardPower(tableCombo.topCard)) return true;
+            }
+            if (newCombo.type === 'PINE4') {
+                if (tableIsSingleTwo || tableIsPairTwo || tableCombo.type === 'PINE3' || tableCombo.type === 'FOUR_KIND') return true;
+                if (tableCombo.type === 'PINE4' && cardPower(newCombo.topCard) > cardPower(tableCombo.topCard)) return true;
+            }
+
+            // Đè cùng loại & cùng số lượng lá
+            if (newCombo.type === tableCombo.type && newCombo.count === tableCombo.count) {
+                return cardPower(newCombo.topCard) > cardPower(tableCombo.topCard);
+            }
+            return false;
+        }
+
+        function toggleSelectCard(idx) {
+            if (tlmnState.gameOver) return;
+            if (tlmnState.selectedIndices.has(idx)) {
+                tlmnState.selectedIndices.delete(idx);
+            } else {
+                tlmnState.selectedIndices.add(idx);
+            }
+            AudioSys.card();
+            renderPlayerHandCards();
+        }
+
+        function playerPlaySelected() {
+            if (tlmnState.turn !== 0 || tlmnState.gameOver) return;
+            const chosen = Array.from(tlmnState.selectedIndices).map(i => tlmnState.hands[0][i]);
+            const combo = analyzeCombo(chosen);
+            if (!combo) {
+                showToast('Tổ hợp bài không hợp lệ!', 'error');
+                return;
+            }
+            if (!canBeatCombo(combo, tlmnState.lastCombo)) {
+                showToast('Bài chọn không chặt được bài trên bàn!', 'warning');
+                return;
+            }
+
+            // Xóa các lá đã đánh khỏi tay người chơi
+            const indicesDesc = Array.from(tlmnState.selectedIndices).sort((a, b) => b - a);
+            indicesDesc.forEach(i => tlmnState.hands[0].splice(i, 1));
+            tlmnState.selectedIndices.clear();
+
+            executeMove(0, combo);
+        }
+
+        function playerPassTurn() {
+            if (tlmnState.turn !== 0 || tlmnState.gameOver) return;
+            if (!tlmnState.lastCombo) {
+                showToast('Bạn đang cầm cái, không thể bỏ lượt!', 'warning');
+                return;
+            }
+            executePass(0);
+        }
+
+        function executeMove(playerIdx, combo) {
+            AudioSys.card();
+            tlmnState.lastCombo = combo;
+            tlmnState.lastPlayer = playerIdx;
+
+            if (playerIdx > 0) {
+                document.getElementById(`tlmn-status-${playerIdx}`).textContent = '';
+            }
+
+            // Kiểm tra thắng ván (hết 13 lá)
+            if (tlmnState.hands[playerIdx].length === 0) {
+                finishTLMNMatch(playerIdx);
+                return;
+            }
+
+            advanceTurn();
+        }
+
+        function executePass(playerIdx) {
+            tlmnState.passed[playerIdx] = true;
+            if (playerIdx > 0) {
+                document.getElementById(`tlmn-status-${playerIdx}`).textContent = 'Bỏ lượt';
+            } else {
+                showToast('Bạn đã bỏ lượt', 'info', 1200);
+            }
+            advanceTurn();
+        }
+
+        function advanceTurn() {
+            let next = (tlmnState.turn + 1) % 4;
+            // Tìm người tiếp theo chưa bỏ lượt
+            let loopCount = 0;
+            while (tlmnState.passed[next] && next !== tlmnState.lastPlayer && loopCount < 4) {
+                next = (next + 1) % 4;
+                loopCount++;
+            }
+
+            // Nếu vòng quay trở lại đúng người đánh cuối cùng -> Dọn bàn, mở vòng mới
+            if (next === tlmnState.lastPlayer) {
+                tlmnState.lastCombo = null;
+                tlmnState.passed = [false, false, false, false];
+                for (let p = 1; p <= 3; p++) {
+                    document.getElementById(`tlmn-status-${p}`).textContent = '';
+                }
+            }
+
+            tlmnState.turn = next;
+            renderTLMNBoard();
+
+            if (tlmnState.turn !== 0 && !tlmnState.gameOver) {
+                scheduleBotTurn();
+            }
+        }
+
+        // AI Bot thông minh tự tìm bộ bài nhỏ nhất có thể đánh
+        function scheduleBotTurn() {
+            tlmnState.botTimer = setTimeout(() => {
+                if (tlmnState.gameOver || tlmnState.turn === 0) return;
+                const p = tlmnState.turn;
+                const hand = tlmnState.hands[p];
+                const move = findBestBotMove(hand, tlmnState.lastCombo);
+
+                if (move) {
+                    // Xóa lá bài bot đánh
+                    move.cards.forEach(mc => {
+                        const idx = hand.findIndex(c => c.rank === mc.rank && c.suit === mc.suit);
+                        if (idx !== -1) hand.splice(idx, 1);
+                    });
+                    executeMove(p, move);
+                } else {
+                    executePass(p);
+                }
+            }, 950);
+        }
+
+        function findBestBotMove(hand, tableCombo) {
+            // Gom nhóm theo rank
+            const groups = {};
+            hand.forEach(c => {
+                if (!groups[c.rank]) groups[c.rank] = [];
+                groups[c.rank].push(c);
+            });
+            const ranks = Object.keys(groups).map(Number).sort((a, b) => a - b);
+
+            if (!tableCombo) {
+                // Mở vòng mới: ưu tiên đánh sảnh, đôi nhỏ hoặc lá lẻ nhỏ nhất
+                for (const r of ranks) {
+                    if (groups[r].length === 2 && r < 15) return analyzeCombo(groups[r]);
+                }
+                return analyzeCombo([hand[0]]);
+            }
+
+            if (tableCombo.type === 'SINGLE') {
+                for (const c of hand) {
+                    const cb = analyzeCombo([c]);
+                    if (canBeatCombo(cb, tableCombo)) return cb;
+                }
+                // Thử chặt Heo bằng Tứ quý
+                if (tableCombo.topCard.rank === 15) {
+                    for (const r of ranks) {
+                        if (groups[r].length === 4) return analyzeCombo(groups[r]);
+                    }
+                }
+            } else if (tableCombo.type === 'PAIR') {
+                for (const r of ranks) {
+                    if (groups[r].length >= 2) {
+                        const cb = analyzeCombo(groups[r].slice(0, 2));
+                        if (canBeatCombo(cb, tableCombo)) return cb;
+                    }
+                }
+            } else if (tableCombo.type === 'TRIPLE') {
+                for (const r of ranks) {
+                    if (groups[r].length >= 3) {
+                        const cb = analyzeCombo(groups[r].slice(0, 3));
+                        if (canBeatCombo(cb, tableCombo)) return cb;
+                    }
+                }
+            } else if (tableCombo.type === 'STRAIGHT') {
+                const len = tableCombo.count;
+                for (let startR = 3; startR <= 15 - len; startR++) {
+                    const seq = [];
+                    for (let k = 0; k < len; k++) {
+                        if (groups[startR + k] && groups[startR + k].length > 0) {
+                            seq.push(groups[startR + k][0]);
+                        }
+                    }
+                    if (seq.length === len) {
+                        const cb = analyzeCombo(seq);
+                        if (canBeatCombo(cb, tableCombo)) return cb;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function finishTLMNMatch(winnerIdx) {
+            tlmnState.gameOver = true;
+            const names = ['Bạn (That 123)', 'Vua Xì Tố', 'Đại Gia SG', 'Thần Bài 88'];
+            renderTLMNBoard();
+
+            if (winnerIdx === 0) {
+                // Người chơi về Nhất -> Ăn tiền theo tổng số lá còn lại của 3 bot
+                const remainingCards = tlmnState.hands[1].length + tlmnState.hands[2].length + tlmnState.hands[3].length;
+                const reward = remainingCards * TLMN_STAKE;
+                userBalance = Math.min(MAX_BALANCE, userBalance + reward);
+                updateBalanceUI();
+                AudioSys.win();
+                showToast(`CHÚC MỪNG VỀ NHẤT! Thắng +${formatMoney(reward)}!`, 'success', 4000);
+                document.getElementById('tlmn-turn-banner').textContent = `BẠN VỀ NHẤT (+${formatMoney(reward)})`;
+            } else {
+                const myLeft = tlmnState.hands[0].length;
+                const loss = myLeft * TLMN_STAKE;
+                userBalance = Math.max(0, userBalance - loss);
+                updateBalanceUI();
+                showToast(`${names[winnerIdx]} đã về Nhất! Bạn còn ${myLeft} lá (-${formatMoney(loss)})`, 'error', 3500);
+                document.getElementById('tlmn-turn-banner').textContent = `${names[winnerIdx]} VỀ NHẤT!`;
+            }
+
+            document.getElementById('tlmn-btn-new').classList.remove('hidden');
+        }
+
+        function renderCardItemHTML(card, idx, selectable) {
+            const isRed = (card.suit === 2 || card.suit === 3);
+            const colorClass = isRed ? 'text-red-600' : 'text-zinc-900';
+            const selectedClass = (selectable && tlmnState.selectedIndices.has(idx)) ? 'selected' : '';
+            const clickAttr = selectable ? `onclick="toggleSelectCard(${idx})"` : '';
+
+            return `
+                <div ${clickAttr} class="playing-card ${selectedClass} ${colorClass} p-1.5 flex flex-col justify-between flex-shrink-0">
+                    <div class="leading-none font-black text-xs md:text-sm">
+                        <div>${RANK_LABELS[card.rank]}</div>
+                        <div>${SUIT_SYMBOLS[card.suit]}</div>
+                    </div>
+                    <div class="text-center text-2xl md:text-3xl leading-none">${SUIT_SYMBOLS[card.suit]}</div>
+                    <div class="leading-none font-black text-xs self-end rotate-180">
+                        <div>${RANK_LABELS[card.rank]}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPlayerHandCards() {
+            const container = document.getElementById('tlmn-player-hand');
+            container.innerHTML = tlmnState.hands[0].map((c, idx) => renderCardItemHTML(c, idx, true)).join('');
+        }
+
+        function renderTLMNBoard() {
+            const names = ['Lượt của BẠN', 'Lượt: Vua Xì Tố', 'Lượt: Đại Gia SG', 'Lượt: Thần Bài 88'];
+            if (!tlmnState.gameOver) {
+                document.getElementById('tlmn-turn-banner').textContent = names[tlmnState.turn];
+            }
+
+            // Cập nhật số lá của 3 Bot
+            for (let p = 1; p <= 3; p++) {
+                document.getElementById(`tlmn-count-${p}`).textContent = `${tlmnState.hands[p].length} lá`;
+                const seat = document.getElementById(`tlmn-seat-${p}`);
+                if (tlmnState.turn === p && !tlmnState.gameOver) {
+                    seat.classList.add('border-amber-400', 'ring-2', 'ring-amber-400');
+                } else {
+                    seat.classList.remove('border-amber-400', 'ring-2', 'ring-amber-400');
+                }
+            }
+
+            // Bài trên bàn trung tâm
+            const tableEl = document.getElementById('tlmn-table-cards');
+            if (tlmnState.lastCombo) {
+                tableEl.innerHTML = tlmnState.lastCombo.cards.map(c => renderCardItemHTML(c, -1, false)).join('');
+                const pNames = ['Bạn', 'Vua Xì Tố', 'Đại Gia SG', 'Thần Bài 88'];
+                document.getElementById('tlmn-last-player-label').textContent = `Người đánh: ${pNames[tlmnState.lastPlayer]}`;
+            } else {
+                tableEl.innerHTML = `<span class="text-xs text-emerald-300/60 italic">Vòng mới - Tự do đánh bài</span>`;
+                document.getElementById('tlmn-last-player-label').textContent = '';
+            }
+
+            // Bật/Tắt nút ĐÁNH BÀI & BỎ LƯỢT
+            const isMyTurn = (tlmnState.turn === 0 && !tlmnState.gameOver);
+            document.getElementById('tlmn-btn-play').disabled = !isMyTurn;
+            document.getElementById('tlmn-btn-pass').disabled = !isMyTurn || !tlmnState.lastCombo;
+
+            renderPlayerHandCards();
+        }
+
+        // Khởi tạo giao diện ban đầu khi tải trang
+        window.onload = function () {
+            updateBalanceUI();
+            updateLobbyRoomStats();
+            appendChatMessage('Hệ Thống', 'Chào mừng bạn đến với GO88! Chúc bạn phát tài!', false);
+        };
+    </script>
+</body>
+</html>
